@@ -278,7 +278,7 @@
         "floor": "-",
         "beds": 3,
         "baths": 1,
-        "size": 119,
+        "size": 1119,
         "price": 632500,
         "avail": true
       }
@@ -458,13 +458,13 @@
         "avail": true
       },
       {
-        "plot": "Starling House, Apartment 25",
+        "plot": "Starling House, Apartment 99",
         "building": "-",
         "floor": "-",
-        "beds": 2,
+        "beds": 1,
         "baths": 1,
-        "size": 668,
-        "price": 555000,
+        "size": 429,
+        "price": 465000,
         "avail": true
       },
       {
@@ -498,13 +498,13 @@
         "avail": true
       },
       {
-        "plot": "Starling House, Apartment 37",
+        "plot": "Starling House, Apartment 13",
         "building": "-",
         "floor": "-",
         "beds": 2,
         "baths": 1,
         "size": 806,
-        "price": 635000,
+        "price": 620000,
         "avail": true
       },
       {
@@ -518,13 +518,13 @@
         "avail": true
       },
       {
-        "plot": "Starling House, Apartment 91",
+        "plot": "Starling House, Apartment 83",
         "building": "-",
         "floor": "-",
         "beds": 2,
         "baths": 1,
         "size": 801,
-        "price": 680000,
+        "price": 670000,
         "avail": true
       }
     ],
@@ -800,13 +800,13 @@
         "avail": true
       },
       {
-        "plot": "Marram House, Apartment 79.",
+        "plot": "Marram House, Apartment 104",
         "building": "-",
         "floor": "-",
-        "beds": 2,
+        "beds": 1,
         "baths": 1,
-        "size": 797,
-        "price": 525000,
+        "size": 556,
+        "price": 415000,
         "avail": true
       },
       {
@@ -820,43 +820,43 @@
         "avail": true
       },
       {
-        "plot": "Foxtail House, Apartment 50",
+        "plot": "Foxtail House, Apartment 41",
         "building": "-",
         "floor": "-",
         "beds": 2,
         "baths": 1,
-        "size": 797,
+        "size": 798,
         "price": 565000,
         "avail": true
       },
       {
-        "plot": "Marram House, Apartment 87",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 835,
-        "price": 585000,
-        "avail": true
-      },
-      {
-        "plot": "Foxtail House, Apartment 66",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 835,
-        "price": 595000,
-        "avail": true
-      },
-      {
-        "plot": "Marram House, Apartment 96",
+        "plot": "Marram House, Apartment 78",
         "building": "-",
         "floor": "-",
         "beds": 2,
         "baths": 1,
         "size": 791,
-        "price": 595000,
+        "price": 570000,
+        "avail": true
+      },
+      {
+        "plot": "Marram House, Apartment 90",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 797,
+        "price": 580000,
+        "avail": true
+      },
+      {
+        "plot": "Foxtail House, Apartment 57",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 791,
+        "price": 585000,
         "avail": true
       },
       {
@@ -865,7 +865,7 @@
         "floor": "-",
         "beds": 2,
         "baths": 1,
-        "size": 835,
+        "size": 839,
         "price": 615000,
         "avail": true
       }
@@ -2943,22 +2943,22 @@
         "avail": true
       },
       {
-        "plot": "Florence Court, Apartment 15",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 820,
-        "price": 449950,
-        "avail": true
-      },
-      {
         "plot": "Ida Court, Apartment 46",
         "building": "-",
         "floor": "-",
         "beds": 2,
         "baths": 1,
         "size": 756,
+        "price": 449950,
+        "avail": true
+      },
+      {
+        "plot": "Florence Court, Apartment 15",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 820,
         "price": 449950,
         "avail": true
       },
@@ -3544,22 +3544,22 @@
     "suite": null,
     "plots": [
       {
-        "plot": "The Carlton, Number 4",
-        "building": "-",
-        "floor": "-",
-        "beds": 3,
-        "baths": 1,
-        "size": 1291,
-        "price": 699950,
-        "avail": true
-      },
-      {
         "plot": "The Carlton, Number 2",
         "building": "-",
         "floor": "-",
         "beds": 3,
         "baths": 1,
         "size": 1292,
+        "price": 699950,
+        "avail": true
+      },
+      {
+        "plot": "The Carlton, Number 4",
+        "building": "-",
+        "floor": "-",
+        "beds": 3,
+        "baths": 1,
+        "size": 1291,
         "price": 699950,
         "avail": true
       },
@@ -3979,6 +3979,16 @@
         "avail": true
       },
       {
+        "plot": "The Brook, Number 109",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 864,
+        "price": 399950,
+        "avail": true
+      },
+      {
         "plot": "The Hazel, Number 113",
         "building": "-",
         "floor": "-",
@@ -4203,13 +4213,13 @@
         "avail": true
       },
       {
-        "plot": "The Florey, Number 85",
+        "plot": "The Florey, Number 89",
         "building": "-",
         "floor": "-",
         "beds": 5,
         "baths": 1,
         "size": 2669,
-        "price": 1550000,
+        "price": 1495000,
         "avail": true
       },
       {
