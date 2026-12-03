@@ -2943,22 +2943,22 @@
         "avail": true
       },
       {
-        "plot": "Ida Court, Apartment 46",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 756,
-        "price": 449950,
-        "avail": true
-      },
-      {
         "plot": "Florence Court, Apartment 15",
         "building": "-",
         "floor": "-",
         "beds": 2,
         "baths": 1,
         "size": 820,
+        "price": 449950,
+        "avail": true
+      },
+      {
+        "plot": "Ida Court, Apartment 46",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 756,
         "price": 449950,
         "avail": true
       },
@@ -3544,22 +3544,22 @@
     "suite": null,
     "plots": [
       {
-        "plot": "The Carlton, Number 2",
-        "building": "-",
-        "floor": "-",
-        "beds": 3,
-        "baths": 1,
-        "size": 1292,
-        "price": 699950,
-        "avail": true
-      },
-      {
         "plot": "The Carlton, Number 4",
         "building": "-",
         "floor": "-",
         "beds": 3,
         "baths": 1,
         "size": 1291,
+        "price": 699950,
+        "avail": true
+      },
+      {
+        "plot": "The Carlton, Number 2",
+        "building": "-",
+        "floor": "-",
+        "beds": 3,
+        "baths": 1,
+        "size": 1292,
         "price": 699950,
         "avail": true
       },
