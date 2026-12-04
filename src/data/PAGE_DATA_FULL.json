@@ -454,27 +454,17 @@
         "beds": 1,
         "baths": 1,
         "size": 429,
-        "price": 425000,
+        "price": 400000,
         "avail": true
       },
       {
-        "plot": "Starling House, Apartment 99",
-        "building": "-",
-        "floor": "-",
-        "beds": 1,
-        "baths": 1,
-        "size": 429,
-        "price": 465000,
-        "avail": true
-      },
-      {
-        "plot": "Starling House, Apartment 20",
+        "plot": "Starling House, Apartment 33",
         "building": "-",
         "floor": "-",
         "beds": 2,
         "baths": 1,
-        "size": 846,
-        "price": 599000,
+        "size": 668,
+        "price": 540000,
         "avail": true
       },
       {
@@ -484,7 +474,7 @@
         "beds": 2,
         "baths": 1,
         "size": 782,
-        "price": 610000,
+        "price": 550000,
         "avail": true
       },
       {
@@ -494,17 +484,37 @@
         "beds": 2,
         "baths": 1,
         "size": 758,
-        "price": 610000,
+        "price": 550000,
         "avail": true
       },
       {
-        "plot": "Starling House, Apartment 13",
+        "plot": "Starling House, Apartment 5",
         "building": "-",
         "floor": "-",
         "beds": 2,
         "baths": 1,
         "size": 806,
-        "price": 620000,
+        "price": 550000,
+        "avail": true
+      },
+      {
+        "plot": "Starling House, Apartment 11",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 801,
+        "price": 550000,
+        "avail": true
+      },
+      {
+        "plot": "Starling House, Apartment 20",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 846,
+        "price": 575000,
         "avail": true
       },
       {
@@ -514,17 +524,7 @@
         "beds": 2,
         "baths": 1,
         "size": 830,
-        "price": 645000,
-        "avail": true
-      },
-      {
-        "plot": "Starling House, Apartment 83",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 801,
-        "price": 670000,
+        "price": 610000,
         "avail": true
       }
     ],
@@ -2290,22 +2290,22 @@
         "avail": true
       },
       {
-        "plot": "The Owl, Number 81",
-        "building": "-",
-        "floor": "-",
-        "beds": 4,
-        "baths": 1,
-        "size": 1468,
-        "price": 779950,
-        "avail": true
-      },
-      {
         "plot": "The Kestrel, Number 55",
         "building": "-",
         "floor": "-",
         "beds": 4,
         "baths": 1,
         "size": 1487,
+        "price": 779950,
+        "avail": true
+      },
+      {
+        "plot": "The Owl, Number 81",
+        "building": "-",
+        "floor": "-",
+        "beds": 4,
+        "baths": 1,
+        "size": 1468,
         "price": 779950,
         "avail": true
       },
