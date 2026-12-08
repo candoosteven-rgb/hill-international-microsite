@@ -468,16 +468,6 @@
         "avail": true
       },
       {
-        "plot": "Starling House, Apartment 11",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 801,
-        "price": 550000,
-        "avail": true
-      },
-      {
         "plot": "Wren House, Apartment 113",
         "building": "-",
         "floor": "-",
@@ -508,13 +498,13 @@
         "avail": true
       },
       {
-        "plot": "Starling House, Apartment 20",
+        "plot": "Starling House, Apartment 11",
         "building": "-",
         "floor": "-",
         "beds": 2,
         "baths": 1,
-        "size": 846,
-        "price": 575000,
+        "size": 801,
+        "price": 550000,
         "avail": true
       },
       {
@@ -525,6 +515,16 @@
         "baths": 1,
         "size": 830,
         "price": 610000,
+        "avail": true
+      },
+      {
+        "plot": "Starling House, Apartment 44",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 846,
+        "price": 645000,
         "avail": true
       }
     ],
@@ -810,43 +810,13 @@
         "avail": true
       },
       {
-        "plot": "Foxtail House, Apartment 44",
+        "plot": "Foxtail House, Apartment 43",
         "building": "-",
         "floor": "-",
         "beds": 2,
         "baths": 1,
         "size": 797,
-        "price": 560000,
-        "avail": true
-      },
-      {
-        "plot": "Foxtail House, Apartment 41",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 798,
-        "price": 565000,
-        "avail": true
-      },
-      {
-        "plot": "Marram House, Apartment 78",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 791,
-        "price": 570000,
-        "avail": true
-      },
-      {
-        "plot": "Marram House, Apartment 90",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 797,
-        "price": 580000,
+        "price": 550000,
         "avail": true
       },
       {
@@ -860,13 +830,13 @@
         "avail": true
       },
       {
-        "plot": "Marram House, Apartment 103",
+        "plot": "Marram House, Apartment 96",
         "building": "-",
         "floor": "-",
         "beds": 2,
         "baths": 1,
-        "size": 839,
-        "price": 615000,
+        "size": 797,
+        "price": 595000,
         "avail": true
       }
     ],
@@ -2943,22 +2913,22 @@
         "avail": true
       },
       {
-        "plot": "Ida Court, Apartment 46",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 756,
-        "price": 449950,
-        "avail": true
-      },
-      {
         "plot": "Florence Court, Apartment 15",
         "building": "-",
         "floor": "-",
         "beds": 2,
         "baths": 1,
         "size": 820,
+        "price": 449950,
+        "avail": true
+      },
+      {
+        "plot": "Ida Court, Apartment 46",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 756,
         "price": 449950,
         "avail": true
       },
@@ -3212,6 +3182,16 @@
         "avail": true
       },
       {
+        "plot": "The Mallory, Number 13",
+        "building": "-",
+        "floor": "-",
+        "beds": 5,
+        "baths": 1,
+        "size": 2017,
+        "price": 1249950,
+        "avail": true
+      },
+      {
         "plot": "The Mallory, Number 12",
         "building": "-",
         "floor": "-",
@@ -3239,16 +3219,6 @@
         "baths": 1,
         "size": 2383,
         "price": 1499950,
-        "avail": true
-      },
-      {
-        "plot": "The Milne, Number 6",
-        "building": "-",
-        "floor": "-",
-        "beds": 5,
-        "baths": 1,
-        "size": 2508,
-        "price": 1599950,
         "avail": true
       }
     ],
