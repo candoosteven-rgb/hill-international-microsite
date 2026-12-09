@@ -263,6 +263,16 @@
         "avail": true
       },
       {
+        "plot": "Forest View, Duplex F2.3",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 921,
+        "price": 535000,
+        "avail": true
+      },
+      {
         "plot": "The Evergreens, Duplex E2.3",
         "building": "-",
         "floor": "-",
@@ -271,16 +281,6 @@
         "size": 1119,
         "price": 632500,
         "avail": true
-      },
-      {
-        "plot": "Forest View, Duplex F2.3",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 921,
-        "price": 535000,
-        "avail": false
       }
     ],
     "nearby": [
