@@ -3192,16 +3192,6 @@
         "avail": true
       },
       {
-        "plot": "The Mallory, Number 13",
-        "building": "-",
-        "floor": "-",
-        "beds": 5,
-        "baths": 1,
-        "size": 2017,
-        "price": 1249950,
-        "avail": true
-      },
-      {
         "plot": "The Byron, Number 8",
         "building": "-",
         "floor": "-",
@@ -3212,13 +3202,13 @@
         "avail": true
       },
       {
-        "plot": "The Mallory, Number 12",
+        "plot": "The Mallory, Number 13",
         "building": "-",
         "floor": "-",
         "beds": 5,
         "baths": 1,
         "size": 2017,
-        "price": 1279950,
+        "price": 1249950,
         "avail": true
       },
       {
@@ -3239,6 +3229,16 @@
         "baths": 1,
         "size": 2383,
         "price": 1499950,
+        "avail": true
+      },
+      {
+        "plot": "The Milne, Number 6",
+        "building": "-",
+        "floor": "-",
+        "beds": 5,
+        "baths": 1,
+        "size": 2508,
+        "price": 1599950,
         "avail": true
       }
     ],
