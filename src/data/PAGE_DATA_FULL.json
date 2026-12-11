@@ -468,16 +468,6 @@
         "avail": true
       },
       {
-        "plot": "Wren House, Apartment 119",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 758,
-        "price": 550000,
-        "avail": true
-      },
-      {
         "plot": "Starling House, Apartment 5",
         "building": "-",
         "floor": "-",
@@ -504,6 +494,16 @@
         "beds": 2,
         "baths": 1,
         "size": 782,
+        "price": 550000,
+        "avail": true
+      },
+      {
+        "plot": "Wren House, Apartment 119",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 758,
         "price": 550000,
         "avail": true
       },
@@ -3192,22 +3192,22 @@
         "avail": true
       },
       {
-        "plot": "The Byron, Number 8",
-        "building": "-",
-        "floor": "-",
-        "beds": 4,
-        "baths": 1,
-        "size": 1985,
-        "price": 1249950,
-        "avail": true
-      },
-      {
         "plot": "The Mallory, Number 13",
         "building": "-",
         "floor": "-",
         "beds": 5,
         "baths": 1,
         "size": 2017,
+        "price": 1249950,
+        "avail": true
+      },
+      {
+        "plot": "The Byron, Number 8",
+        "building": "-",
+        "floor": "-",
+        "beds": 4,
+        "baths": 1,
+        "size": 1985,
         "price": 1249950,
         "avail": true
       },
@@ -3534,22 +3534,22 @@
     "suite": null,
     "plots": [
       {
-        "plot": "The Carlton, Number 2",
-        "building": "-",
-        "floor": "-",
-        "beds": 3,
-        "baths": 1,
-        "size": 1292,
-        "price": 699950,
-        "avail": true
-      },
-      {
         "plot": "The Carlton, Number 4",
         "building": "-",
         "floor": "-",
         "beds": 3,
         "baths": 1,
         "size": 1291,
+        "price": 699950,
+        "avail": true
+      },
+      {
+        "plot": "The Carlton, Number 2",
+        "building": "-",
+        "floor": "-",
+        "beds": 3,
+        "baths": 1,
+        "size": 1292,
         "price": 699950,
         "avail": true
       },
