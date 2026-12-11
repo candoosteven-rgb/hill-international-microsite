@@ -143,7 +143,61 @@ function cleanPlotName(text) {
 // explanation - the fix is switching the fetch below for a headless
 // browser (Playwright is a natural fit) that waits for the widget to
 // render before reading the DOM.
+// Knights Park's site (and possibly other sites on the same Eddington-family
+// WordPress platform) seeds its plot-finder widget from a plain inline
+// `window.plots = [...]` assignment, present in the raw server-rendered
+// HTML - found by capturing the page's own network requests in a real
+// browser and noticing the widget's own "/wp-json/properties/v1/all/" API
+// call actually returns null; the real data was sitting in a <script> tag
+// the whole time. This is far richer than the generic table/card
+// strategies below: it carries real floor numbers and building/phase
+// names (e.g. "Athena"/"Fusion"), which this script previously treated as
+// unreadable from any source and always carried over from prior data.
+function extractWindowPlotsVar(html) {
+  const marker = "window.plots";
+  const idx = html.indexOf(marker);
+  if (idx === -1) return null;
+  const eq = html.indexOf("=", idx);
+  const open = html.indexOf("[", eq);
+  if (eq === -1 || open === -1 || open - eq > 10) return null;
+  let close;
+  try {
+    close = findMatchingBracket(html, open);
+  } catch {
+    return null;
+  }
+  let raw;
+  try {
+    raw = JSON.parse(html.slice(open, close + 1));
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(raw) || !raw.length) return null;
+
+  const plots = raw
+    .map((p) => {
+      const price = typeof p.price === "string" ? parseInt(p.price, 10) : p.price;
+      const floor = (p.property_floor ?? "").toString().trim();
+      const avail = typeof p.availability_machine_name === "string" ? /available/i.test(p.availability_machine_name) : true;
+      return {
+        plot: String(p.title || "").trim(),
+        building: p.phase_name || undefined,
+        floor: floor || undefined,
+        beds: p.bedrooms != null ? parseInt(p.bedrooms, 10) : undefined,
+        baths: p.bathrooms != null ? parseInt(p.bathrooms, 10) : undefined,
+        price: Number.isFinite(price) ? price : null,
+        avail,
+      };
+    })
+    .filter((p) => p.plot && p.price !== null);
+
+  return plots.length ? plots : null;
+}
+
 function extractPlotsFromHtml(html) {
+  const windowPlots = extractWindowPlotsVar(html);
+  if (windowPlots) return { plots: windowPlots, strategy: "window.plots-json" };
+
   const $ = cheerio.load(html);
   const plots = [];
 
@@ -293,18 +347,29 @@ function mergePlots(existingPlots, scraped) {
     const prior = byName.get(p.plot);
     return {
       plot: p.plot,
-      building: prior?.building ?? "-",
-      floor: prior?.floor ?? "-",
+      // building/floor/baths were long treated as unreadable from any
+      // source and always carried over - that's still the right default,
+      // but a strategy that actually reads them (e.g. extractWindowPlotsVar)
+      // sets them on the scraped object itself, and a real reading should
+      // win over a stale "-" from before this script could see it at all.
+      building: p.building ?? prior?.building ?? "-",
+      floor: p.floor ?? prior?.floor ?? "-",
       beds: p.beds ?? prior?.beds ?? 0,
-      baths: prior?.baths ?? 1,
+      baths: p.baths ?? prior?.baths ?? 1,
       size: p.size ?? prior?.size ?? 0,
       price: p.price,
       avail: p.avail,
     };
   });
 
-  const changed = JSON.stringify(merged) !== JSON.stringify(existingPlots);
-  return { plots: merged, changed, note: changed ? `updated (${merged.length} plots)` : "no change" };
+  // Sort by plot name before comparing/writing - the source page's own row
+  // order isn't stable between scrapes (same plots, shuffled position),
+  // which otherwise reads as a false "changed" on every such reshuffle and
+  // triggers a needless commit + deploy.
+  const sortByName = (list) => [...list].sort((a, b) => a.plot.localeCompare(b.plot));
+  const sortedMerged = sortByName(merged);
+  const changed = JSON.stringify(sortedMerged) !== JSON.stringify(sortByName(existingPlots));
+  return { plots: sortedMerged, changed, note: changed ? `updated (${merged.length} plots)` : "no change" };
 }
 
 async function main() {
