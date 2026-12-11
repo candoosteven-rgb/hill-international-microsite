@@ -1119,7 +1119,7 @@
     "id": "southville-collection",
     "name": "The Southville Collection",
     "region": "Bristol",
-    "status": "coming-soon",
+    "status": "live",
     "epc": "B",
     "hasMap": true,
     "logo": "uploads/southville-collection-logo.png",
@@ -1146,7 +1146,7 @@
       "uploads/southville-collection-open-plan-2-cgi.webp",
       "uploads/southville-collection-loft-bedroom-cgi.webp"
     ],
-    "accessNote": "Launching late Autumn 2026",
+    "accessNote": "Just launched",
     "accessPoints": [
       {
         "label": "Walking distance to highly rated schools",

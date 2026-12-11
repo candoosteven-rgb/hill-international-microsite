@@ -4514,7 +4514,78 @@
       "line3": "Bristol, BS3 1QN",
       "maps": "https://www.google.com/maps/search/?api=1&query=Raleigh+Road+Bristol+BS3+1QN"
     },
-    "plots": [],
+    "plots": [
+      {
+        "plot": "The Ashton, Number 20",
+        "building": "-",
+        "floor": "-",
+        "beds": 3,
+        "baths": 2,
+        "size": 1593,
+        "price": 830000,
+        "avail": true
+      },
+      {
+        "plot": "The Ashton, Number 3",
+        "building": "-",
+        "floor": "-",
+        "beds": 3,
+        "baths": 2,
+        "size": 1593,
+        "price": 840000,
+        "avail": true
+      },
+      {
+        "plot": "The Croft, Number 23",
+        "building": "-",
+        "floor": "-",
+        "beds": 4,
+        "baths": 3,
+        "size": 1593,
+        "price": 965000,
+        "avail": true
+      },
+      {
+        "plot": "The Stapleton, Number 1",
+        "building": "-",
+        "floor": "-",
+        "beds": 5,
+        "baths": 4,
+        "size": 2157,
+        "price": 985000,
+        "avail": true
+      },
+      {
+        "plot": "The Vale, Number 2",
+        "building": "-",
+        "floor": "-",
+        "beds": 4,
+        "baths": 2,
+        "size": 1593,
+        "price": 865000,
+        "avail": true
+      },
+      {
+        "plot": "The Vale, Number 21",
+        "building": "-",
+        "floor": "-",
+        "beds": 4,
+        "baths": 2,
+        "size": 1593,
+        "price": 855000,
+        "avail": true
+      },
+      {
+        "plot": "The Vale, Number 4",
+        "building": "-",
+        "floor": "-",
+        "beds": 4,
+        "baths": 2,
+        "size": 1593,
+        "price": 865000,
+        "avail": true
+      }
+    ],
     "nearby": [
       "clifton-collection",
       "baltic-wharf",

@@ -42,9 +42,7 @@ const ICON_MAP: Record<string, Parameters<typeof Icon>[0]["name"]> = {
 };
 
 // Specific launch-date copy for the "about to launch" teaser badge, where known.
-const LAUNCH_DATE_LABELS: Record<string, string> = {
-  "southville-collection": "Launching late Autumn 2026",
-};
+const LAUNCH_DATE_LABELS: Record<string, string> = {};
 
 // Postcode district shown after the name on the card, where requested.
 const CARD_NAME_SUFFIX: Record<string, string> = {
