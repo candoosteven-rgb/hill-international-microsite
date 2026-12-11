@@ -198,7 +198,7 @@ export const USPS: Record<string, UspPanel> = {
   },
 
   "southville-collection": {
-    eyebrow: "UPCOMING IN BRISTOL",
+    eyebrow: "JUST LAUNCHED IN BRISTOL",
     items: [
       { icon: "f_homes", title: "74 private homes", lines: ["Apartments & freehold houses"] },
       { icon: "f_parking", title: "Parking with every house", lines: ["EV charging included"] },
@@ -209,7 +209,7 @@ export const USPS: Record<string, UspPanel> = {
       { icon: "yield", title: "54% rental growth over 5 years" },
       { icon: "yield", title: "72% price growth over 10 years" },
       { icon: "f_completion", title: "Estimated completion", lines: ["Houses from Q1 2027", "Apartments from Q4 2027"] },
-      { icon: "rocket", title: "Launching", lines: ["October 2026"] },
+      { icon: "rocket", title: "Just launched" },
     ],
   },
 
