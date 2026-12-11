@@ -3142,16 +3142,6 @@
     },
     "plots": [
       {
-        "plot": "5% Deposit Paid up to £37,499*",
-        "building": "-",
-        "floor": "-",
-        "beds": 0,
-        "baths": 1,
-        "size": 0,
-        "price": 37499,
-        "avail": true
-      },
-      {
         "plot": "The Darwin, Number 35",
         "building": "-",
         "floor": "-",
@@ -3169,16 +3159,6 @@
         "baths": 1,
         "size": 1363,
         "price": 834950,
-        "avail": true
-      },
-      {
-        "plot": "5% Deposit Paid up to £44,997*",
-        "building": "-",
-        "floor": "-",
-        "beds": 0,
-        "baths": 1,
-        "size": 0,
-        "price": 44997,
         "avail": true
       },
       {

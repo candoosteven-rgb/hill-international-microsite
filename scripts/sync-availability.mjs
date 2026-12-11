@@ -110,13 +110,14 @@ function guessAvailability(text) {
 
 // Some price-list pages mix a marketing incentive banner ("£10,000
 // furniture pack available", "Stamp Duty Paid up to £29,998*", "5% Deposit
-// Contribution...") into the same table/cards as the real plot rows. Those
+// Contribution...", "5% Deposit Paid up to £37,499*") into the same
+// table/cards/window.plots list as the real plot rows. Those
 // still contain a parseable price, so they'd otherwise scrape in as a fake
 // "plot" with no beds/size - caught this live after it reached production
 // (a furniture-pack banner showing up as a studio-priced listing). None of
 // these phrases should appear in a genuine plot's own row text.
 function isIncentiveRow(text) {
-  return /stamp duty|deposit contribution|furniture pack|incentive/i.test(text);
+  return /stamp duty|deposit (contribution|paid)|paid up to|furniture pack|incentive/i.test(text);
 }
 
 // The plot-name column on these pages combines a photo thumbnail with the
@@ -189,7 +190,7 @@ function extractWindowPlotsVar(html) {
         avail,
       };
     })
-    .filter((p) => p.plot && p.price !== null);
+    .filter((p) => p.plot && p.price !== null && !isIncentiveRow(p.plot));
 
   return plots.length ? plots : null;
 }
