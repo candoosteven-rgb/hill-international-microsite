@@ -3311,6 +3311,76 @@
     "amenities": {},
     "plots": [
       {
+        "plot": "Fusion, Apartment 47",
+        "building": "Fusion",
+        "floor": "2",
+        "beds": 2,
+        "baths": 2,
+        "size": 792,
+        "price": 504950,
+        "avail": true
+      },
+      {
+        "plot": "Fusion, Apartment 62",
+        "building": "Fusion",
+        "floor": "0",
+        "beds": 2,
+        "baths": 2,
+        "size": 792,
+        "price": 455000,
+        "avail": true
+      },
+      {
+        "plot": "Fusion, Apartment 72",
+        "building": "Fusion",
+        "floor": "1st floor",
+        "beds": 2,
+        "baths": 2,
+        "size": 0,
+        "price": 499950,
+        "avail": true
+      },
+      {
+        "plot": "Fusion, Apartment 74",
+        "building": "Fusion",
+        "floor": "1",
+        "beds": 2,
+        "baths": 2,
+        "size": 0,
+        "price": 499950,
+        "avail": true
+      },
+      {
+        "plot": "Fusion, Apartment 85",
+        "building": "Fusion",
+        "floor": "3",
+        "beds": 2,
+        "baths": 2,
+        "size": 0,
+        "price": 509950,
+        "avail": true
+      },
+      {
+        "plot": "Fusion, Apartment 88",
+        "building": "Fusion",
+        "floor": "3",
+        "beds": 2,
+        "baths": 2,
+        "size": 792,
+        "price": 519950,
+        "avail": true
+      },
+      {
+        "plot": "The Morgan A, Number 4",
+        "building": "Athena",
+        "floor": "-",
+        "beds": 3,
+        "baths": 2,
+        "size": 0,
+        "price": 899950,
+        "avail": true
+      },
+      {
         "plot": "The Morgan C, Number 10",
         "building": "Athena",
         "floor": "-",
@@ -3318,76 +3388,6 @@
         "baths": 2,
         "size": 1493,
         "price": 949950,
-        "avail": true
-      },
-      {
-        "plot": "The Morgan C, Number 6",
-        "building": "Athena",
-        "floor": "-",
-        "beds": 3,
-        "baths": 2,
-        "size": 1493,
-        "price": 899950,
-        "avail": true
-      },
-      {
-        "plot": "The Morgan A, Number 3",
-        "building": "Athena",
-        "floor": "-",
-        "beds": 3,
-        "baths": 2,
-        "size": 1471,
-        "price": 899950,
-        "avail": true
-      },
-      {
-        "plot": "Fusion, Apartment 88",
-        "building": "Fusion, Building B",
-        "floor": "3",
-        "beds": 2,
-        "baths": 2,
-        "size": 792,
-        "price": 539950,
-        "avail": true
-      },
-      {
-        "plot": "Fusion, Apartment 47",
-        "building": "Fusion",
-        "floor": "2",
-        "beds": 2,
-        "baths": 2,
-        "size": 792,
-        "price": 539950,
-        "avail": true
-      },
-      {
-        "plot": "Fusion, Apartment 69",
-        "building": "Fusion, Building B",
-        "floor": "1",
-        "beds": 2,
-        "baths": 2,
-        "size": 793,
-        "price": 519950,
-        "avail": true
-      },
-      {
-        "plot": "Fusion, Apartment 37",
-        "building": "Fusion, Building A",
-        "floor": "Ground",
-        "beds": 2,
-        "baths": 2,
-        "size": 786,
-        "price": 519950,
-        "avail": true
-      },
-      {
-        "plot": "Fusion, Apartment 62",
-        "building": "Fusion, Building B",
-        "floor": "Ground",
-        "beds": 2,
-        "baths": 2,
-        "size": 792,
-        "price": 479950,
         "avail": true
       }
     ],
