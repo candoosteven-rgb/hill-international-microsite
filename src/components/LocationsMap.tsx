@@ -11,6 +11,19 @@ import { resolveImage, buildShots } from "@/lib/image";
 import { resolveLogo } from "@/lib/logo";
 import { useLanguage } from "@/lib/i18n";
 import { tc } from "@/lib/contentTranslations";
+
+// Splits an already-(or not-yet-)translated locationLabel like "Brentford,
+// West London · Zone 3" into its place and zone halves, so the strip card
+// can show the zone on its own first line above the address. Every
+// language's own translation of these labels keeps the same "·" (or, in
+// Cantonese specifically, "・") between the two halves, so this works
+// after tc() has already translated the whole string - no separate
+// translation of the two halves is needed.
+function splitLocationLabel(label: string): { place: string; zone: string | null } {
+  const parts = label.split(/[·・]/);
+  if (parts.length < 2) return { place: label.trim(), zone: null };
+  return { place: parts[0].trim(), zone: parts.slice(1).join("").trim() };
+}
 import Icon from "@/components/Icon";
 import { LOCATIONS, type LocationPin } from "@/data/LOCATIONS_MAP";
 
@@ -520,12 +533,25 @@ function DevStripCard({
       )}
 
       <div className="absolute inset-x-3.5 bottom-3.5">
-        {/* No dev name here - the logo above already carries it. Not
-            truncated: the zone ("Place, Region · Zone N") was getting cut
-            off before reaching the zone itself at this card's width. */}
-        <div className="mb-1.5 text-[11px] leading-snug text-white/65">
-          {d.locationLabel ? tc(d.locationLabel, lang) : d.region}
-        </div>
+        {/* No dev name here - the logo above already carries it. The zone
+            (where the label has one) gets its own line above the address,
+            with the underground icon, instead of trailing the address on
+            one truncated/wrapped line. */}
+        {(() => {
+          const label = d.locationLabel ? tc(d.locationLabel, lang) : d.region;
+          const { place, zone } = splitLocationLabel(label);
+          return (
+            <div className="mb-1.5 text-[11px] leading-snug text-white/65">
+              {zone && (
+                <div className="mb-0.5 flex items-center gap-1 font-semibold text-white/80">
+                  <Icon name="underground" className="h-3 w-3 flex-none" strokeWidth={1.6} />
+                  {zone}
+                </div>
+              )}
+              <div>{place}</div>
+            </div>
+          );
+        })()}
         <div className="truncate text-[12.5px] font-bold text-[#C98A6B]">{price}</div>
       </div>
     </button>

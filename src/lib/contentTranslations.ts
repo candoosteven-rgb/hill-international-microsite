@@ -37,7 +37,6 @@ const UNIT_WORDS: Record<Exclude<LangCode, "en">, Record<string, string>> = {
     drive: "araçla",
     hr: "sa",
     hrs: "sa",
-    zone: "Bölge",
   },
   zh: {
     mi: "英里",
@@ -51,7 +50,6 @@ const UNIT_WORDS: Record<Exclude<LangCode, "en">, Record<string, string>> = {
     drive: "车程",
     hr: "小时",
     hrs: "小时",
-    zone: "区",
   },
   ar: {
     mi: "ميل",
@@ -65,7 +63,6 @@ const UNIT_WORDS: Record<Exclude<LangCode, "en">, Record<string, string>> = {
     drive: "بالسيارة",
     hr: "ساعة",
     hrs: "ساعة",
-    zone: "المنطقة",
   },
   yue: {
     mi: "英里",
@@ -79,7 +76,6 @@ const UNIT_WORDS: Record<Exclude<LangCode, "en">, Record<string, string>> = {
     drive: "車程",
     hr: "小時",
     hrs: "小時",
-    zone: "區",
   },
 };
 
@@ -109,12 +105,21 @@ const DISTANCE_PATTERNS: Array<{ re: RegExp; build: (m: RegExpMatchArray, u: Rec
     re: /^(\d+)\s*hrs?(?:\s+(\d+)\s*min)?\s+drive$/i,
     build: (m, u) => (m[2] ? `${m[1]} ${u.hr} ${m[2]} ${u.min} ${u.drive}` : `${m[1]} ${u.hr} ${u.drive}`),
   },
-  // "Zone 4" (an auto-fact derived from the numeric d.zone field)
-  {
-    re: /^Zone\s+(\d+)$/i,
-    build: (m, u) => `${u.zone} ${m[1]}`,
-  },
 ];
+
+// "Zone 4" (an auto-fact derived from the numeric d.zone field, and the
+// zone half of a locationLabel like "Brentford, West London · Zone 3").
+// Not a simple word substitution: each language's already-translated USP
+// text (e.g. "Zone 3, North London") showed these aren't just "<zone word>
+// <number>" in a fixed order - Turkish keeps "Zone" itself untranslated,
+// Chinese puts the number first ("3区"), Cantonese adds "第...區" around
+// it, only Arabic matches the naive word-then-number guess.
+const ZONE_FORMAT: Record<Exclude<LangCode, "en">, (n: string) => string> = {
+  tr: (n) => `Zone ${n}`,
+  zh: (n) => `${n}区`,
+  ar: (n) => `المنطقة ${n}`,
+  yue: (n) => `第${n}區`,
+};
 
 export function tcUnit(text: string | undefined | null, lang: LangCode): string {
   if (!text) return "";
@@ -122,6 +127,8 @@ export function tcUnit(text: string | undefined | null, lang: LangCode): string 
   const units = UNIT_WORDS[lang as Exclude<LangCode, "en">];
   if (!units) return text;
   const trimmed = text.trim();
+  const zoneMatch = trimmed.match(/^Zone\s+(\d+)$/i);
+  if (zoneMatch) return ZONE_FORMAT[lang as Exclude<LangCode, "en">](zoneMatch[1]);
   for (const { re, build } of DISTANCE_PATTERNS) {
     const m = trimmed.match(re);
     if (m) return build(m, units);
