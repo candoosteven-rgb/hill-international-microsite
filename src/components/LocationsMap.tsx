@@ -573,7 +573,7 @@ function DevStripCard({
             <div className="mb-1.5 text-[11px] leading-snug text-white/65">
               {zone && (
                 <div className="mb-0.5 flex items-center gap-1 font-semibold text-white/80">
-                  <Icon name="underground" className="h-3 w-3 flex-none" strokeWidth={1.6} />
+                  <Icon name="underground" className="h-3 w-3 flex-none" strokeWidth={2.4} />
                   {zone}
                 </div>
               )}
