@@ -60,6 +60,11 @@ function homesFor(devId: string): string | null {
 // badge and tail together, with no seam and no mismatched angles.
 const PIN_RADIUS = 16; // matches the previous rounded-2xl
 const PIN_STROKE = 2; // matches the previous border-2
+// Badge content-box size, inactive/active - bumped up from 60/80 so a
+// development's logo (capped at 72% of this box) reads clearly at a
+// glance instead of shrinking to a barely-legible mark.
+const PIN_SIZE_DEFAULT = 76;
+const PIN_SIZE_ACTIVE = 100;
 // `box-shadow` follows an element's rectangular layout box, which for the
 // svg is the full viewBox rectangle, not the badge+tail path drawn inside
 // it - that left a visible square shadow poking out past the shape's
@@ -119,9 +124,9 @@ function pinPathD(size: number): string {
   ].join(" ");
 }
 
-// Resizes the pin's svg+path to a new badge size (60 inactive, 80 active)
-// and/or recolors its stroke - split out since both the initial build and
-// the active-state effect need to do this.
+// Resizes the pin's svg+path to a new badge size (PIN_SIZE_DEFAULT inactive,
+// PIN_SIZE_ACTIVE active) and/or recolors its stroke - split out since both
+// the initial build and the active-state effect need to do this.
 function applyPinShape(svgEl: SVGSVGElement, pathEl: SVGPathElement, size: number, color: string) {
   const { width, height } = pinShapeSize(size);
   svgEl.setAttribute("width", String(width));
@@ -183,7 +188,7 @@ function buildPinMarkerElement(opts: {
   path.style.fill = "#16313D";
   path.style.strokeWidth = String(PIN_STROKE);
   path.style.transition = "stroke 300ms cubic-bezier(0.2,0.7,0.2,1)";
-  applyPinShape(svg, path, 60, "#2E86D8");
+  applyPinShape(svg, path, PIN_SIZE_DEFAULT, "#2E86D8");
   svg.appendChild(path);
 
   // The logo/initial sits in its own absolutely-positioned, clipped layer
@@ -191,8 +196,12 @@ function buildPinMarkerElement(opts: {
   // only needs to provide the outline and navy fill, which already shows
   // through anywhere the logo (object-contain) doesn't cover.
   const content = document.createElement("span");
+  // Tailwind's class scanner needs the literal "h-[76px] w-[76px]" string
+  // in source - it can't resolve a class built from an interpolated
+  // PIN_SIZE_DEFAULT, so this has to be written out and kept in sync with
+  // that constant by hand rather than templated from it.
   content.className =
-    "absolute flex items-center justify-center overflow-hidden rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] h-[60px] w-[60px]";
+    "absolute flex items-center justify-center overflow-hidden rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] h-[76px] w-[76px]";
   content.style.left = `${PIN_STROKE / 2}px`;
   content.style.top = `${PIN_STROKE / 2}px`;
   el.appendChild(content);
@@ -206,7 +215,7 @@ function buildPinMarkerElement(opts: {
     content.appendChild(img);
   } else {
     const initialEl = document.createElement("span");
-    initialEl.className = "text-[25px] font-bold text-white/85";
+    initialEl.className = "text-[32px] font-bold text-white/85";
     initialEl.textContent = opts.initial;
     content.appendChild(initialEl);
   }
@@ -728,8 +737,8 @@ export default function LocationsMap() {
         onMouseEnter: () => setHovered(pin.id),
         onMouseLeave: () => setHovered((cur) => (cur === pin.id ? null : cur)),
       });
-      applyPinShape(svgEl, pathEl, 60, status.dot);
-      const marker = new mapboxgl.Marker({ element: el, anchor: "center", offset: [0, -pinTipOffset(60)] })
+      applyPinShape(svgEl, pathEl, PIN_SIZE_DEFAULT, status.dot);
+      const marker = new mapboxgl.Marker({ element: el, anchor: "center", offset: [0, -pinTipOffset(PIN_SIZE_DEFAULT)] })
         .setLngLat([pin.lng, pin.lat])
         .addTo(map);
       markersRef.current[pin.id] = { marker, svgEl, pathEl, contentEl, popupAnchorEl };
@@ -780,13 +789,17 @@ export default function LocationsMap() {
   useEffect(() => {
     Object.entries(markersRef.current).forEach(([id, { marker, svgEl, pathEl, contentEl }]) => {
       const isActive = active === id;
-      const size = isActive ? 80 : 60;
+      const size = isActive ? PIN_SIZE_ACTIVE : PIN_SIZE_DEFAULT;
       const d = devById(id);
       const color = isActive ? "#C1560F" : d ? statusMetaFor(d, t).dot : "#2E86D8";
       svgEl.style.filter = isActive ? PIN_SHADOW_ACTIVE : PIN_SHADOW_IDLE;
       applyPinShape(svgEl, pathEl, size, color);
+      // Literal "h-[100px] w-[100px]"/"h-[76px] w-[76px]" strings (kept in
+      // sync with PIN_SIZE_ACTIVE/PIN_SIZE_DEFAULT by hand) so Tailwind's
+      // static class scanner can see them - it can't resolve a class name
+      // built from an interpolated variable.
       contentEl.className = `absolute flex items-center justify-center overflow-hidden rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
-        isActive ? "h-20 w-20" : "h-[60px] w-[60px]"
+        isActive ? "h-[100px] w-[100px]" : "h-[76px] w-[76px]"
       }`;
       marker.setOffset([0, -pinTipOffset(size)]);
       marker.getElement().style.zIndex = isActive ? "50" : "0";
