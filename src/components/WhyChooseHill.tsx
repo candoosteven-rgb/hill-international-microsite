@@ -11,11 +11,16 @@ import { resolveImage } from "@/lib/image";
 // hill-intl.com "Foundations you can lean on" block it's drawn from) -
 // same real stats, quote and photo - just re-titled "Why choose Hill?"
 // and set on a light background instead of that section's black one.
+// A second row of pipeline/scale stats follows the four real ones.
 const STATS: { end: number; decimals?: number; prefix?: string; suffix?: string; label: string }[] = [
   { end: 2, suffix: "nd", label: "Largest privately owned house builder in the UK" },
   { end: 3, suffix: "×", label: "WhatHouse? Housebuilder of the Year" },
   { end: 500, suffix: "+", label: "Industry awards for quality and service" },
   { end: 1, prefix: "#", label: "Rated the UK's #1 house builder on Trustpilot" },
+  { end: 32000, label: "Homes in our development pipeline" },
+  { end: 1.16, decimals: 2, prefix: "£", suffix: "bn", label: "Revenue 2025–2026" },
+  { end: 500, suffix: "+", label: "Awards won" },
+  { end: 10, prefix: "Top ", label: "UK housebuilder" },
 ];
 
 // Same count-up-on-scroll-into-view pattern as Trust.tsx's own stats row
@@ -112,7 +117,10 @@ export default function WhyChooseHill() {
           <div ref={statsRef} className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4">
             {STATS.map((s) => {
               const n = s.end * prog;
-              const value = (s.prefix ?? "") + Math.round(n).toLocaleString("en-GB") + (s.suffix ?? "");
+              const value =
+                (s.prefix ?? "") +
+                (s.decimals ? n.toFixed(s.decimals) : Math.round(n).toLocaleString("en-GB")) +
+                (s.suffix ?? "");
               return (
                 <div key={s.label}>
                   <div
