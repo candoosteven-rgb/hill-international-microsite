@@ -476,11 +476,12 @@ const paths: Record<string, React.ReactNode> = {
   ),
   // A roundel-style abstraction (circle + bar) for London Underground
   // zone/station references - deliberately generic rather than a copy of
-  // TfL's actual trademarked roundel.
+  // TfL's actual trademarked roundel. Colours match the other Underground
+  // reference already on the main page (Developments.tsx's zone filter).
   underground: (
     <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M5 12h14" />
+      <circle cx="12" cy="12" r="9" stroke="#DC241F" />
+      <path d="M5 12h14" stroke="#1F3A47" />
     </>
   ),
 };

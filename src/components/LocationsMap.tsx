@@ -32,6 +32,9 @@ import { LOCATIONS, type LocationPin } from "@/data/LOCATIONS_MAP";
 // are meant for this and are restricted by URL in the Mapbox dashboard, not
 // by secrecy.
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || "";
+// Set once at module scope rather than inside the mount effect - it's a
+// mapboxgl-global, not anything owned by this component instance.
+if (MAPBOX_TOKEN) mapboxgl.accessToken = MAPBOX_TOKEN;
 
 function factsFor(devId: string): { k: string; v: string }[] {
   const pd = pageDataFor(devId);
@@ -593,6 +596,12 @@ const LIVE_LOCATIONS = LOCATIONS.filter((p) => devById(p.id)?.status === "live")
 // fill and strip-tile scrim without forcing them white.
 const PIN_LOGO_NEEDS_WHITE = new Set(["fitzwilliam-gate", "city-reach", "little-chalfont-park", "barnet", "dagenham-green"]);
 
+// Quick region jump buttons under the strip - only the regions with enough
+// of a live cluster on this map to make "zoom to it" worthwhile (unlike the
+// full region list on the main page's filter, which also covers the
+// one-or-two-development regions).
+const REGION_QUICK_FILTERS = ["London", "Cambridge", "Oxford", "Bristol"];
+
 export default function LocationsMap() {
   const { t } = useLanguage();
   const [selected, setSelected] = useState<string | null>(null);
@@ -706,9 +715,33 @@ export default function LocationsMap() {
     if (pin && map) map.flyTo({ center: [pin.lng, pin.lat], zoom: Math.max(map.getZoom(), 13), duration: 700 });
   };
 
+  // Jumping to a region deselects any single pin (its camera move would
+  // otherwise fight this one) and fits the camera to every live pin in that
+  // region - a single flyTo for a one-development region, the same
+  // bounds-fit approach as the map's own initial framing otherwise.
+  const [regionZoom, setRegionZoom] = useState<string>("all");
+  const zoomToRegion = (region: string) => {
+    setRegionZoom(region);
+    setSelected(null);
+    const map = mapRef.current;
+    const container = mapContainerRef.current;
+    if (!map || !container) return;
+    const pins =
+      region === "all" ? LIVE_LOCATIONS : LIVE_LOCATIONS.filter((p) => devById(p.id)?.region === region);
+    if (!pins.length) return;
+    if (pins.length === 1) {
+      map.flyTo({ center: [pins[0].lng, pins[0].lat], zoom: 13, duration: 700 });
+      return;
+    }
+    const bounds = new mapboxgl.LngLatBounds();
+    pins.forEach((p) => bounds.extend([p.lng, p.lat]));
+    const { width, height } = container.getBoundingClientRect();
+    const padding = Math.max(8, Math.min(64, width / 4, height / 4));
+    map.fitBounds(bounds, { padding, maxZoom: 13, duration: 700 });
+  };
+
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current || !MAPBOX_TOKEN) return;
-    mapboxgl.accessToken = MAPBOX_TOKEN;
     const map = new mapboxgl.Map({
       container: mapContainerRef.current,
       style: "mapbox://styles/mapbox/streets-v12",
@@ -862,6 +895,30 @@ export default function LocationsMap() {
             />
           ))}
         </div>
+      </div>
+
+      {/* Same pill look as the main page's region filter - jumping here
+          drives the map below rather than filtering the strip, since every
+          development is already shown above regardless of region. */}
+      <div className="mb-5 flex flex-wrap gap-2">
+        {["all", ...REGION_QUICK_FILTERS].map((r) => {
+          const activeR = regionZoom === r;
+          return (
+            <button
+              key={r}
+              type="button"
+              onClick={() => zoomToRegion(r)}
+              className="hi-pill rounded-full px-5 py-2.5 text-sm font-semibold"
+              style={{
+                border: `1px solid ${activeR ? "#16313D" : "#D7DEE2"}`,
+                background: activeR ? "#16313D" : "#fff",
+                color: activeR ? "#fff" : "#28567A",
+              }}
+            >
+              {r === "all" ? t("filter_all") : r}
+            </button>
+          );
+        })}
       </div>
 
       {/* Classic padding-bottom-percentage aspect ratio (sized off this
