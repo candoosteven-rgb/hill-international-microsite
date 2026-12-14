@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Reveal from "@/components/Reveal";
+import { resolveImage } from "@/lib/image";
 
 // English-only, like the rest of this unlisted page's chrome ("Map
 // unavailable", "Scroll up") - this is a plain marketing recap, not
@@ -111,6 +112,27 @@ export default function WhyChooseHill() {
               );
             })}
           </div>
+        </Reveal>
+
+        <div className="mx-auto mt-11 h-px w-full" style={{ background: "#E3DED5" }} />
+
+        <Reveal delay={2} className="mt-9 flex flex-wrap items-center gap-x-10 gap-y-6">
+          {(
+            [
+              ["uploads/whathouse-award.png", "WhatHouse? Awards", "h-16"],
+              ["uploads/hbf-award.png", "Home Builders Federation 5-star rating", "h-16"],
+              ["uploads/trustpilot-49.png", "Trustpilot 4.9 rating", "h-10"],
+            ] as const
+          ).map(([src, alt, size]) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={src}
+              src={resolveImage(src, alt)}
+              alt={alt}
+              loading="lazy"
+              className={`${size} w-auto object-contain`}
+            />
+          ))}
         </Reveal>
       </div>
     </div>
