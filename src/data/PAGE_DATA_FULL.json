@@ -291,8 +291,12 @@
   },
   "kew-bridge-rise": {
     "auto": true,
-    "hero": "https://kewbridgerise.co.uk/sites/kewbridgerise.co.uk/files/styles/media_gallery/public/images/2024-01/vb2310794_4192_Brentford_Ext_102%20Cantilever_Final_AB%20%281%29.jpg.webp?h=07f5f294&itok=IVDkfkKo",
+    "hero": "uploads/opt/kew-bridge-rise-river-view.jpg",
     "gallery": [
+      {
+        "src": "uploads/opt/kew-bridge-rise-river-view.jpg",
+        "cap": "cap_exterior"
+      },
       {
         "src": "https://kewbridgerise.co.uk/sites/kewbridgerise.co.uk/files/styles/media_gallery/public/images/2024-01/vb2310794_4192_Brentford_Ext_102%20Cantilever_Final_AB%20%281%29.jpg.webp?h=07f5f294&itok=IVDkfkKo",
         "cap": "cap_exterior"
