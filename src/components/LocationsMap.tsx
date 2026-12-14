@@ -318,7 +318,7 @@ function PreviewCard({
 // exactly like the main site's CompareModal/DevCard (hi-fade backdrop,
 // hi-pop card, hero + overlaid pills, rust price).
 function DevModal({ pin, onClose, onOpen }: { pin: LocationPin; onClose: () => void; onOpen: (id: string) => void }) {
-  const { t, lang } = useLanguage();
+  const { t, dp, lang } = useLanguage();
   const d = devById(pin.id);
   if (!d) return null;
 
@@ -377,14 +377,16 @@ function DevModal({ pin, onClose, onOpen }: { pin: LocationPin; onClose: () => v
           <div className="grid grid-cols-2 gap-x-3 gap-y-3 border-t border-[#E3E9EC] pt-4">
             {homes && (
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-[#8B979C]">Homes</div>
-                <div className="text-[13.5px] font-semibold text-[#1F3A47]">{homes}</div>
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-[#8B979C]">{dp("f_types")}</div>
+                <div className="text-[13.5px] font-semibold text-[#1F3A47]">{tc(homes, lang)}</div>
               </div>
             )}
             {completion && (
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-[#8B979C]">Completion</div>
-                <div className="text-[13.5px] font-semibold text-[#1F3A47]">{completion}</div>
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-[#8B979C]">
+                  {dp("f_completion")}
+                </div>
+                <div className="text-[13.5px] font-semibold text-[#1F3A47]">{tc(completion, lang)}</div>
               </div>
             )}
           </div>

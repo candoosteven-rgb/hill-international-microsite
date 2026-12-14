@@ -28,15 +28,24 @@ const AUTO_FACTS: Record<string, { k: string; v: string }[]> = {
   ],
 };
 
+// A bare 0 stands in for "Studio" - formatBedSize() below turns it back into
+// that word, since a studio has no bedroom count of its own to report but
+// still needs to show up in this list (dropping it silently, as this used
+// to, makes e.g. "Studios & 2 bedroom apartments" read as just "2").
 function bedsFromTagline(tagline?: string | null): number[] {
   // Only treat digits in the tagline as bedroom counts if it actually
   // mentions beds - otherwise an unrelated number (e.g. "15.7-acre" site
   // size) gets misread as a bedroom count.
   if (!tagline || !/bed/i.test(tagline)) return [1, 2];
-  const found = Array.from(new Set((tagline.match(/\d+/g) || []).map(Number)))
+  const digits = Array.from(new Set((tagline.match(/\d+/g) || []).map(Number)))
     .filter((n) => n > 0 && n < 8)
     .sort((a, b) => a - b);
+  const found = /studio/i.test(tagline) ? [0, ...digits] : digits;
   return found.length ? found : [1, 2];
+}
+
+function formatBedSize(n: number): string {
+  return n === 0 ? "Studio" : String(n);
 }
 
 function bedsRangeFromTagline(tagline?: string | null): string | null {
@@ -58,7 +67,7 @@ export function autoFacts(d: Development): { k: string; v: string }[] {
     facts.push({ k: "f_types", v: bedsRange });
   } else {
     const beds = bedsFromTagline(d.tagline);
-    facts.push({ k: "f_types", v: joinList(beds) });
+    facts.push({ k: "f_types", v: joinList(beds.map(formatBedSize)) });
   }
   const price = devPrices[d.id];
   if (price) facts.push({ k: "f_price", v: gbp(price[0]) });
