@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Development } from "@/lib/types";
 import { LAUNCHING_SOON, priceLabelFor, statusMetaFor } from "@/lib/data";
-import { resolveImage, buildShots } from "@/lib/image";
+import { resolveImage, buildShots, SHOT_OBJECT_POSITION, SHOT_ZOOM } from "@/lib/image";
 import { useLanguage } from "@/lib/i18n";
 import { tc } from "@/lib/contentTranslations";
 import { useAppState } from "@/lib/app-state";
@@ -53,6 +53,7 @@ const CARD_NAME_SUFFIX: Record<string, string> = {
 // default centred object-position cuts off the part of the shot that
 // actually shows the development - override per source image where needed.
 const CARD_IMAGE_OBJECT_POSITION: Record<string, string> = {
+  ...SHOT_OBJECT_POSITION,
   "uploads/fitzwilliam-gate-aerial-wide.webp": "80% center",
 };
 
@@ -104,7 +105,10 @@ export default function DevCard({ d }: { d: Development }) {
               className={`absolute inset-0 h-full w-full object-cover transition-[filter] duration-500 ${
                 LAUNCHING_SOON.has(d.id) ? "grayscale group-hover:grayscale-0" : ""
               }`}
-              style={{ objectPosition: CARD_IMAGE_OBJECT_POSITION[shots[shot]] }}
+              style={{
+                objectPosition: CARD_IMAGE_OBJECT_POSITION[shots[shot]],
+                ...SHOT_ZOOM[shots[shot]],
+              }}
             />
           </>
         ) : (

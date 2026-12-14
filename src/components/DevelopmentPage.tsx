@@ -31,7 +31,21 @@ const HERO_IMAGE_OBJECT_POSITION: Record<string, string> = {
   "canalside-quarter": "center bottom",
   "cambium-square": "center 75%",
   "fitzwilliam-gate": "center bottom",
+  // This shot is roughly half sky/open field above a line of houses - the
+  // default centered crop favoured the field, cropping out too much of
+  // the actual homes below it.
+  hartmere: "center bottom",
 };
+
+// Devs whose hero shot needs more than object-position: bottom can give it
+// (the hero box's own aspect ratio is close enough to the photo's that
+// "bottom" alone only trims a sliver off the top) - these get the tighter
+// .hi-ken-tight pan/zoom instead of the default .hi-ken, anchored at the
+// bottom edge so the extra zoom crops out more sky, not just magnifies the
+// existing crop around its center. The bottom of the hero is already a
+// dark scrim for the title/price text, so losing a bit more sky there
+// costs nothing.
+const TIGHT_ZOOM_HERO_IDS = new Set(["hartmere"]);
 
 // Per-dev override for the "walk through" film section's background poster,
 // where the hero image isn't the best fit (e.g. it's better used elsewhere
@@ -357,8 +371,11 @@ export default function DevelopmentPage({ id }: { id: string }) {
           src={resolveImage(pd.hero, d.name)}
           alt={d.name}
           fetchPriority="high"
-          className="hi-ken absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: HERO_IMAGE_OBJECT_POSITION[d.id] || "center" }}
+          className={`${TIGHT_ZOOM_HERO_IDS.has(d.id) ? "hi-ken-tight" : "hi-ken"} absolute inset-0 h-full w-full object-cover`}
+          style={{
+            objectPosition: HERO_IMAGE_OBJECT_POSITION[d.id] || "center",
+            transformOrigin: TIGHT_ZOOM_HERO_IDS.has(d.id) ? "center bottom" : undefined,
+          }}
         />
         <div
           className="absolute inset-0"

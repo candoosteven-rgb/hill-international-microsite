@@ -67,3 +67,27 @@ export function buildShots(d: { image?: string | null; images?: string[] | null 
   if (d.image && UPLOADS.has(d.image)) return [d.image, ...rest];
   return d.images && d.images.length ? d.images : d.image ? [d.image] : [];
 }
+
+// Per-source-image `object-position` override, keyed by the same src string
+// passed to resolveImage() - shared across every place a given photo gets
+// `object-cover`'d into a box with a different aspect ratio than the photo
+// itself (homepage card, /locations strip tile, map pin popup...), so a
+// fix made for one bad default crop doesn't need repeating per component.
+export const SHOT_OBJECT_POSITION: Record<string, string> = {
+  // Roughly half sky/open field above a line of houses - the default
+  // centered crop favoured the field, cropping out too much of the homes.
+  "https://www.hill.co.uk/sites/default/files/styles/media_gallery/public/images/2026-05/Hartmere%20Externals_AE2-11%20%281%29.jpg.webp?h=d668167d&itok=4OaqI7zi":
+    "center bottom",
+};
+
+// Paired with SHOT_OBJECT_POSITION for a photo where cropping alone (bound by
+// the box's own aspect ratio vs. the source photo's) still leaves too much
+// sky/field above the homes - adds a static zoom, anchored at the same edge
+// as the object-position above, so the extra scale pushes more sky out of
+// frame instead of just magnifying the existing crop around its center. Used
+// on the static (non-Ken-Burns) card/tile surfaces - the hero banner gets its
+// own more dramatic animated version (.hi-ken-tight) instead.
+export const SHOT_ZOOM: Record<string, { transform: string; transformOrigin: string }> = {
+  "https://www.hill.co.uk/sites/default/files/styles/media_gallery/public/images/2026-05/Hartmere%20Externals_AE2-11%20%281%29.jpg.webp?h=d668167d&itok=4OaqI7zi":
+    { transform: "scale(1.3)", transformOrigin: "center bottom" },
+};

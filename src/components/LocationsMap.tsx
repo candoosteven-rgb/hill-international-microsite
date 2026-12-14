@@ -7,7 +7,7 @@ import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { devById, pageDataFor, priceLabelFor, statusMetaFor } from "@/lib/data";
 import { autoFacts } from "@/lib/facts";
-import { resolveImage, buildShots } from "@/lib/image";
+import { resolveImage, buildShots, SHOT_OBJECT_POSITION, SHOT_ZOOM } from "@/lib/image";
 import { resolveLogo } from "@/lib/logo";
 import { useLanguage } from "@/lib/i18n";
 import { tc } from "@/lib/contentTranslations";
@@ -278,7 +278,12 @@ function PreviewCard({
       onClick={(e) => e.stopPropagation()}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={hero} alt={d.name} className="h-[130px] w-full object-cover" />
+      <img
+        src={hero}
+        alt={d.name}
+        className="h-[130px] w-full object-cover"
+        style={{ objectPosition: SHOT_OBJECT_POSITION[hero] || "center", ...SHOT_ZOOM[hero] }}
+      />
       <div className="p-4">
         <div className="mb-1 flex flex-wrap items-center gap-2">
           <div className="text-[15px] font-bold tracking-tight text-[#1F3A47]">{d.name}</div>
@@ -376,7 +381,12 @@ function DevModal({ pin, onClose, onOpen }: { pin: LocationPin; onClose: () => v
 
         <div className="relative h-[180px] w-full overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={hero} alt={d.name} className="h-full w-full object-cover" />
+          <img
+            src={hero}
+            alt={d.name}
+            className="h-full w-full object-cover"
+            style={{ objectPosition: SHOT_OBJECT_POSITION[hero] || "center", ...SHOT_ZOOM[hero] }}
+          />
           <div className="absolute inset-x-3.5 top-3.5 flex items-start gap-2">
             <span className="inline-flex min-w-0 items-start gap-1.5 rounded-full bg-[rgba(31,58,71,0.85)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-white">
               <Icon name="pin" className="mt-0.5 h-2.5 w-2.5 flex-none" />
@@ -491,7 +501,14 @@ function DevStripCard({
           src={hero}
           alt=""
           onError={() => setHeroBroken(true)}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+          // A couple of source photos need a static base zoom on top of the
+          // normal hover scale to crop out excess sky/field (see .hi-zoom-tight
+          // in globals.css for why this is a plain class, not Tailwind's
+          // scale-[] utility) - it composes fine with the hover scale below.
+          className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 ${
+            hero in SHOT_ZOOM ? "hi-zoom-tight" : ""
+          }`}
+          style={{ objectPosition: SHOT_OBJECT_POSITION[hero] || "center" }}
         />
       )}
       {/* A diagonal scrim anchored top-left guarantees contrast for the logo

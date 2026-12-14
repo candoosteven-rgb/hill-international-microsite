@@ -220,9 +220,38 @@ body {
   animation: hi-ken 22s ease-in-out infinite;
   will-change: transform;
 }
+/* Same slow pan/zoom as .hi-ken, just anchored much tighter on the frame's
+   bottom edge - for a hero shot that's mostly open field/sky above a
+   comparatively small strip of the actual homes, where object-position
+   alone can't crop out more of the sky than the box's own aspect ratio
+   already allows for. Paired with object-position: bottom (the crop is
+   already bottom-biased) and a bottom transform-origin, so zooming in
+   pushes more of the remaining sky out of frame instead of just
+   magnifying the existing crop around its center. */
+@keyframes hi-ken-tight {
+  0%, 100% { transform: scale(1.55) translate(0, 0); }
+  50% { transform: scale(1.65) translate(-1%, -0.6%); }
+}
+.hi-ken-tight {
+  animation: hi-ken-tight 22s ease-in-out infinite;
+  will-change: transform;
+}
 .hi-ken-alt {
   animation: hi-ken-alt 26s ease-in-out infinite;
   will-change: transform;
+}
+
+/* Static (non-animated) equivalent of the .hi-ken-tight zoom, for a strip/
+   card tile that isn't Ken-Burns'd. Uses the classic `transform` property
+   rather than Tailwind v4's native `scale` utility, which (at least in this
+   headless Chromium) sometimes fails to paint when applied unconditionally
+   from first render - only kicking in after some later style recalculation
+   (e.g. hover). A plain `transform` on an unconditionally-applied class has
+   no such issue and composes correctly with a sibling `scale`-based hover
+   effect (e.g. Tailwind's group-hover:scale-110). */
+.hi-zoom-tight {
+  transform: scale(1.3);
+  transform-origin: center bottom;
 }
 
 @keyframes hi-badge-pop {
@@ -448,6 +477,7 @@ body {
   }
   .hi-waggle,
   .hi-ken,
+  .hi-ken-tight,
   .hi-ken-alt,
   .hi-badge-pop,
   .hi-ring,
