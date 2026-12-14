@@ -472,13 +472,6 @@ function DevStripCard({
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
         />
       )}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(15,32,39,0.05) 0%, rgba(15,32,39,0.25) 40%, rgba(15,32,39,0.78) 65%, rgba(15,32,39,0.95) 82%, rgba(15,32,39,0.97) 100%)",
-        }}
-      />
       {/* A diagonal scrim anchored top-left guarantees contrast for the logo
           against any photo (bright sky, pale render, whatever), rather than
           leaving it to sit directly on unpredictable image content - with a
@@ -492,6 +485,16 @@ function DevStripCard({
       <div
         className="absolute inset-0"
         style={{ background: "linear-gradient(120deg, transparent 42%, rgba(255,255,255,0.16) 50%, transparent 60%)" }}
+      />
+      {/* Painted last (on top of the sheen above) so the bottom name/
+          location/price text always sits on solid dark, never crossed by
+          the diagonal highlight. */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(15,32,39,0.05) 0%, rgba(15,32,39,0.25) 40%, rgba(15,32,39,0.78) 65%, rgba(15,32,39,0.95) 82%, rgba(15,32,39,0.97) 100%)",
+        }}
       />
 
       {logo && (
