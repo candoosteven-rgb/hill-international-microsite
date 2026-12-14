@@ -7,14 +7,15 @@ import { resolveImage } from "@/lib/image";
 // English-only, like the rest of this unlisted page's chrome ("Map
 // unavailable", "Scroll up") - this is a plain marketing recap, not
 // development data, so it doesn't go through the tc()/t() dictionaries.
+// Content mirrors the homepage's own About section (and the live
+// hill-intl.com "Foundations you can lean on" block it's drawn from) -
+// same real stats, quote and photo - just re-titled "Why choose Hill?"
+// and set on a light background instead of that section's black one.
 const STATS: { end: number; decimals?: number; prefix?: string; suffix?: string; label: string }[] = [
-  { end: 32000, label: "Homes in our development pipeline" },
-  { end: 1.16, decimals: 2, prefix: "£", suffix: "bn", label: "Revenue 2025–2026" },
-  { end: 500, suffix: "+", label: "Awards won" },
-  { end: 10, prefix: "Top ", label: "UK housebuilder" },
-  { end: 3, suffix: " Time", label: "What House? Housebuilder of the Year" },
-  { end: 5, suffix: " Star", label: "Housebuilder for the 9th consecutive year" },
-  { end: 4.9, decimals: 1, suffix: " Stars", label: "On Trustpilot" },
+  { end: 2, suffix: "nd", label: "Largest privately owned house builder in the UK" },
+  { end: 3, suffix: "×", label: "WhatHouse? Housebuilder of the Year" },
+  { end: 500, suffix: "+", label: "Industry awards for quality and service" },
+  { end: 1, prefix: "#", label: "Rated the UK's #1 house builder on Trustpilot" },
 ];
 
 // Same count-up-on-scroll-into-view pattern as Trust.tsx's own stats row
@@ -69,43 +70,58 @@ export default function WhyChooseHill() {
 
   return (
     <div className="mx-auto w-full px-4 pb-20 pt-4 md:px-8" style={{ maxWidth: 1440 }}>
-      <div className="mx-auto max-w-[1100px] rounded-[18px] px-6 py-12 sm:px-12 md:py-16" style={{ background: "#F7F5F2" }}>
-        <Reveal className="max-w-[640px]">
-          <span className="hi-eyebrow mb-5 block text-[#C98A6B]">Created for living</span>
+      <div
+        className="mx-auto max-w-[1040px] rounded-[18px] px-6 py-12 text-center sm:px-16 md:py-16"
+        style={{ background: "#F7F5F2" }}
+      >
+        <Reveal>
+          <span className="hi-eyebrow mb-3.5 block text-[#C98A6B]">Created for living</span>
           <h2
-            className="font-bold text-[#16313D]"
-            style={{ fontSize: "clamp(30px,3.6vw,46px)", lineHeight: 1.04, letterSpacing: "-0.035em" }}
+            className="mx-auto font-bold text-[#16313D]"
+            style={{ fontSize: "clamp(30px,3.6vw,46px)", lineHeight: 1.05, letterSpacing: "-0.035em" }}
           >
             Why choose Hill?
           </h2>
-          <p className="mt-5 text-[16px] leading-relaxed text-[#5C6B71]">
-            The Hill Group is a Top 10 UK housebuilder* and one of the leading developers in London, the Home
-            Counties, and the South of England. The company is renowned for its partnership ethos, specialising in
-            the building of distinctive new places and communities where people aspire to live, work, and
-            socialise.
+          <p className="mx-auto mt-4 max-w-[600px] text-[16px] leading-relaxed text-[#5C6B71]">
+            When you buy with Hill, you&apos;re backed by one of the UK&apos;s most established housebuilders. A
+            dedicated team guides you from your first enquiry through to collecting your keys.
           </p>
         </Reveal>
 
-        <Reveal delay={1}>
-          <div
-            ref={statsRef}
-            className="mt-11 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-[#E3DED5] pt-10 sm:grid-cols-4"
-          >
+        <Reveal delay={1} className="mx-auto mt-10 max-w-[560px]">
+          <p className="text-[18px] font-semibold leading-snug tracking-tight text-[#16313D]">
+            &ldquo;It&apos;s my name above the door, and that&apos;s why quality is so important to me. It&apos;s as
+            simple as that.&rdquo;
+          </p>
+          <p className="mt-3 text-[13.5px] text-[#C98A6B]">Andy Hill OBE, founder and Group Chief Executive</p>
+        </Reveal>
+
+        <Reveal delay={1} className="mx-auto mt-9">
+          <div className="h-[220px] overflow-hidden rounded-[18px] md:h-[300px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={resolveImage("uploads/number-92-dining-kitchen.jpg.webp", "Hill International")}
+              alt="Hill International development"
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </Reveal>
+
+        <Reveal delay={2} className="mx-auto mt-10">
+          <div ref={statsRef} className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4">
             {STATS.map((s) => {
               const n = s.end * prog;
-              const value =
-                (s.prefix ?? "") +
-                (s.decimals ? n.toFixed(s.decimals) : Math.round(n).toLocaleString("en-GB")) +
-                (s.suffix ?? "");
+              const value = (s.prefix ?? "") + Math.round(n).toLocaleString("en-GB") + (s.suffix ?? "");
               return (
                 <div key={s.label}>
                   <div
                     className="font-bold tracking-tight text-[#16313D]"
-                    style={{ fontSize: "clamp(22px,2.6vw,30px)", fontVariantNumeric: "tabular-nums" }}
+                    style={{ fontSize: "clamp(26px,3vw,34px)", fontVariantNumeric: "tabular-nums" }}
                   >
                     {value}
                   </div>
-                  <div className="mt-2 text-[13px] uppercase leading-snug tracking-wide text-[#8A969B]">
+                  <div className="mx-auto mt-2 max-w-[190px] text-[12.5px] leading-snug text-[#8A969B]">
                     {s.label}
                   </div>
                 </div>
@@ -114,9 +130,9 @@ export default function WhyChooseHill() {
           </div>
         </Reveal>
 
-        <div className="mx-auto mt-11 h-px w-full" style={{ background: "#E3DED5" }} />
+        <div className="mx-auto mt-11 h-px w-full max-w-[640px]" style={{ background: "#E3DED5" }} />
 
-        <Reveal delay={2} className="mt-9 flex flex-wrap items-center gap-x-10 gap-y-6">
+        <Reveal delay={2} className="mx-auto mt-9 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
           {(
             [
               ["uploads/whathouse-award.png", "WhatHouse? Awards", "h-16"],
