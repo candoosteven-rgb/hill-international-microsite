@@ -702,48 +702,6 @@
     ]
   },
   {
-    "id": "millside-grange",
-    "name": "Millside Grange",
-    "region": "Hertfordshire",
-    "logo": "uploads/millside-grange-logo-white.png",
-    "locationLabel": "Croxley Green, Rickmansworth",
-    "status": "live",
-    "epc": "B",
-    "docs": {
-      "brochure": true,
-      "factsheet": true,
-      "investor": false
-    },
-    "tagline": "Last 5 bedroom detached home",
-    "showBedIcon": true,
-    "place": "Croxley Green, Rickmansworth",
-    "images": [
-      "https://www.hill.co.uk/sites/default/files/styles/media_gallery/public/images/2025-11/Plot%202%20Kitchen%2C%20Dining%2C%20Living.jpg.webp?h=790be497&itok=PfhAuEzo",
-      "https://www.hill.co.uk/sites/default/files/styles/media_gallery/public/images/2025-11/MILLSIDE%20GRANGE_EXTERNALS-%20%2872%29.jpg.webp?h=bae7209c&itok=8I9zqtX2",
-      "https://www.hill.co.uk/sites/default/files/styles/media_gallery/public/images/2025-11/Millside%20Grange%20Play%20Area.JPG.webp?h=9202a37b&itok=wr4ggiMh",
-      "https://www.hill.co.uk/sites/default/files/styles/media_gallery/public/images/2026-01/Advanced%20Edit_2%20%281%29.jpg.webp?h=3189ad10&itok=3GSi0uGO"
-    ],
-    "accessNote": "9 minutes to Watford, 45 minutes to London",
-    "accessPoints": [
-      {
-        "label": "Little Green Junior School, 0.3 miles",
-        "icon": "school"
-      },
-      {
-        "label": "York House School, 16-minute walk",
-        "icon": "school"
-      },
-      {
-        "label": "Croxley Underground Station, 0.8 miles",
-        "icon": "train"
-      },
-      {
-        "label": "Cassiobury Park, 1.8 miles",
-        "icon": "park"
-      }
-    ]
-  },
-  {
     "id": "city-reach",
     "name": "City Reach",
     "region": "Cambridge",

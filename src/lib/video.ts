@@ -9,7 +9,6 @@ export const VIDEO_EMBEDS: Record<string, string> = {
   "cambium-square": "https://www.youtube.com/embed/acIGDd-GWxY?si=7q2zcI9rJckMCgbf",
   "mulberry-rise": "https://www.youtube.com/embed/-I0sDfdEiwA?si=CFiOxthfH2QdguFO",
   "north-gate-park": "https://www.youtube.com/embed/QWAb_lrLgoE?si=3-6gUwR4XUIcz7OV&autoplay=1",
-  "millside-grange": "https://www.youtube.com/embed/-YdLm5yXB0U?si=tC3sn-jq5RLDvsKh&autoplay=1",
   "the-icon": "https://www.youtube.com/embed/F9pRw95ThAA?si=qApkAeDN0_lbzilA&autoplay=1",
   "city-reach": "https://www.youtube.com/embed/j1Oz_dZebXk?si=Wvqohzuey3VyV7sf&autoplay=1",
   hartmere: "https://www.youtube.com/embed/YUWaDCBQeyc?si=d_A5En0FcHaeKP1G&autoplay=1",
