@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LocationsMap from "@/components/LocationsMap";
 import LocationsHeaderLogo from "@/components/LocationsHeaderLogo";
+import WhyChooseHill from "@/components/WhyChooseHill";
 import Footer from "@/components/Footer";
 
 // Intentionally not linked from Nav/Footer and excluded from indexing -
@@ -25,6 +26,7 @@ export default function LocationsPage() {
       </div>
 
       <LocationsMap />
+      <WhyChooseHill />
       <Footer minimal />
     </div>
   );
