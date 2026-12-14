@@ -37,7 +37,7 @@ export const LOCATIONS: LocationPin[] = [
   // Buckinghamshire / Hertfordshire
   { id: "little-chalfont-park", lat: 51.6559, lng: -0.55415, href: "/developments/little-chalfont-park", external: false },
   { id: "millside-grange", lat: 51.64792, lng: -0.44769, href: "/developments/millside-grange", external: false },
-  { id: "nexus", lat: 51.89816, lng: -0.21261, href: "https://tekuchiapps.com/nexus", external: true },
+  { id: "nexus", lat: 51.89816, lng: -0.21261, href: "https://apartmentfinder.tekuchiapps.com/STAGING/nexus/", external: true },
 
   // Cambridgeshire cluster
   { id: "farehurst-park", lat: 52.18548, lng: 0.1878, href: "/developments/farehurst-park", external: false },
