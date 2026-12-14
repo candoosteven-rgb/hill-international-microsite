@@ -100,7 +100,7 @@ export default function WhyChooseHill() {
           <div className="h-[220px] overflow-hidden rounded-[18px] md:h-[300px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={resolveImage("uploads/hi-about-living-room.webp", "Hill International")}
+              src={resolveImage("uploads/number-92-dining-kitchen.jpg.webp", "Hill International")}
               alt="Hill International development"
               loading="lazy"
               className="h-full w-full object-cover"
