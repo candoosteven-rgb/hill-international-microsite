@@ -473,7 +473,8 @@ function DevStripCard({
       <div
         className="absolute inset-0"
         style={{
-          background: "linear-gradient(180deg, rgba(15,32,39,0.05) 0%, rgba(15,32,39,0.2) 45%, rgba(15,32,39,0.92) 100%)",
+          background:
+            "linear-gradient(180deg, rgba(15,32,39,0.05) 0%, rgba(15,32,39,0.25) 40%, rgba(15,32,39,0.78) 65%, rgba(15,32,39,0.95) 82%, rgba(15,32,39,0.97) 100%)",
         }}
       />
       {/* A diagonal scrim anchored top-left guarantees contrast for the logo
@@ -492,21 +493,22 @@ function DevStripCard({
       />
 
       {logo && (
-        // Canalside Quarter's wordmark (a wide ~4:1 logo) reads perfectly at
-        // max-w-[130px] alone, since its own height naturally falls well
-        // under any reasonable cap. Square/badge-shaped logos (Lampton
-        // Parkside, Kew Bridge Rise, North Gate Park) need real height
-        // headroom to reach that same ~130px footprint, or a shared
-        // height-only cap leaves them tiny next to the wide ones - so this
-        // caps width first (matching Canalside's size) and gives height
-        // plenty of room to follow from that, up to the point it would
-        // start crowding the card's bottom text block.
+        // Fixed height (not a max-height cap) so every logo reads at the
+        // same visual size regardless of shape - a square/badge mark
+        // (Lampton Parkside, Kew Bridge Rise) and a wide wordmark
+        // (Canalside Quarter) previously landed at very different heights
+        // because capping width first let a wordmark's own, much shorter,
+        // natural height stand. object-contain still shrinks a logo that's
+        // wide enough to hit max-w at this height (Canalside's ~4:1 mark
+        // is - the card isn't wide enough to hold it at full height), so
+        // that one still ends up a bit shorter with more side padding, but
+        // everything else now shares one consistent height.
         <div className="absolute inset-x-3.5 top-3.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={logo}
             alt=""
-            className="max-h-[90px] max-w-[130px] object-contain object-left"
+            className="h-[64px] max-w-[160px] object-contain object-left"
             style={PIN_LOGO_NEEDS_WHITE.has(pin.id) ? { filter: "brightness(0) invert(1)" } : undefined}
           />
         </div>
@@ -528,7 +530,7 @@ const LIVE_LOCATIONS = LOCATIONS.filter((p) => devById(p.id)?.status === "live")
 // These developments' logo files are dark navy wordmarks, unlike everyone
 // else's (already white/light) - unreadable against this page's dark pin
 // fill and strip-tile scrim without forcing them white.
-const PIN_LOGO_NEEDS_WHITE = new Set(["fitzwilliam-gate", "city-reach", "little-chalfont-park", "barnet"]);
+const PIN_LOGO_NEEDS_WHITE = new Set(["fitzwilliam-gate", "city-reach", "little-chalfont-park", "barnet", "dagenham-green"]);
 
 export default function LocationsMap() {
   const { t } = useLanguage();
