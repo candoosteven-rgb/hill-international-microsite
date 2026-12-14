@@ -520,8 +520,12 @@ function DevStripCard({
       )}
 
       <div className="absolute inset-x-3.5 bottom-3.5">
-        <div className="truncate text-[14px] font-bold text-white">{d.name}</div>
-        <div className="mb-1.5 truncate text-[11px] text-white/65">{d.locationLabel ? tc(d.locationLabel, lang) : d.region}</div>
+        {/* No dev name here - the logo above already carries it. Not
+            truncated: the zone ("Place, Region · Zone N") was getting cut
+            off before reaching the zone itself at this card's width. */}
+        <div className="mb-1.5 text-[11px] leading-snug text-white/65">
+          {d.locationLabel ? tc(d.locationLabel, lang) : d.region}
+        </div>
         <div className="truncate text-[12.5px] font-bold text-[#C98A6B]">{price}</div>
       </div>
     </button>
