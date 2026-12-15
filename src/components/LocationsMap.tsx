@@ -330,7 +330,25 @@ function PreviewCard({
             {status.label}
           </span>
         </div>
-        <div className="mb-3 text-[12px] text-[#8B979C]">{d.locationLabel ? tc(d.locationLabel, lang) : d.region}</div>
+        {/* Zone (where the label has one) leads, with the underground icon,
+            the same way DevStripCard shows it below - it's the more useful
+            at-a-glance fact for a Londoner scanning the map than the full
+            address text, which was also reading too small/flat at 12px. */}
+        {(() => {
+          const label = d.locationLabel ? tc(d.locationLabel, lang) : d.region;
+          const { place, zone } = splitLocationLabel(label);
+          return (
+            <div className="mb-3 leading-snug">
+              {zone && (
+                <div className="mb-0.5 flex items-center gap-1 text-[12.5px] font-bold text-[#1F3A47]">
+                  <Icon name="underground" className="h-3 w-3 flex-none" strokeWidth={2.4} />
+                  {zone}
+                </div>
+              )}
+              <div className="text-[12.5px] text-[#8B979C]">{place}</div>
+            </div>
+          );
+        })()}
 
         {/* grid-cols-2 only when there's a completion date to show beside
             the price - otherwise a lone grid item still only gets the
