@@ -331,7 +331,7 @@ function PreviewCard({
             the price - otherwise a lone grid item still only gets the
             left half-width column, which squeezes a full price range
             ("£x – £y") onto two lines for no reason. */}
-        <div className={`mb-3.5 grid gap-x-3 gap-y-2 ${completion ? "grid-cols-2" : "grid-cols-1"}`}>
+        <div className={`grid gap-x-3 gap-y-2 ${completion ? "grid-cols-2" : "grid-cols-1"}`}>
           <div>
             {/* priceLabelFor() already returns a full, self-describing
                 string for a real price ("From £x", "£x – £y") but also for
@@ -352,23 +352,32 @@ function PreviewCard({
             </div>
           )}
         </div>
-
-        {pin.external ? (
-          <button
-            type="button"
-            onClick={() => onOpen(pin.id)}
-            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#C1560F]"
-          >
-            Open development
-            <Icon name="arrowRight" className="h-3 w-3" />
-          </button>
-        ) : (
-          <Link href={pin.href} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#C1560F]">
-            Open development
-            <Icon name="arrowRight" className="h-3 w-3" />
-          </Link>
-        )}
       </div>
+
+      {/* A full-bleed, solid-color footer bar - not just colored text inside
+          the same white body - so the card's one action is unmistakable at
+          a glance instead of reading as another line of copy under the
+          price. The card's own overflow-hidden+rounded-[16px] clips this
+          bar's bottom corners to match, so it doesn't need its own
+          radius/overflow handling. */}
+      {pin.external ? (
+        <button
+          type="button"
+          onClick={() => onOpen(pin.id)}
+          className="flex w-full items-center justify-center gap-2 bg-[#C1560F] py-3 text-[13.5px] font-bold text-white"
+        >
+          Open development
+          <Icon name="arrowRight" className="h-3.5 w-3.5" />
+        </button>
+      ) : (
+        <Link
+          href={pin.href}
+          className="flex w-full items-center justify-center gap-2 bg-[#C1560F] py-3 text-[13.5px] font-bold text-white"
+        >
+          Open development
+          <Icon name="arrowRight" className="h-3.5 w-3.5" />
+        </Link>
+      )}
     </div>
   );
 }
