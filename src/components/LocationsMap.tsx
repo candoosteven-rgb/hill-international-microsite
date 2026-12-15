@@ -327,7 +327,11 @@ function PreviewCard({
         </div>
         <div className="mb-3 text-[12px] text-[#8B979C]">{d.locationLabel ? tc(d.locationLabel, lang) : d.region}</div>
 
-        <div className="mb-3.5 grid grid-cols-2 gap-x-3 gap-y-2">
+        {/* grid-cols-2 only when there's a completion date to show beside
+            the price - otherwise a lone grid item still only gets the
+            left half-width column, which squeezes a full price range
+            ("£x – £y") onto two lines for no reason. */}
+        <div className={`mb-3.5 grid gap-x-3 gap-y-2 ${completion ? "grid-cols-2" : "grid-cols-1"}`}>
           <div>
             {/* priceLabelFor() already returns a full, self-describing
                 string for a real price ("From £x", "£x – £y") but also for
