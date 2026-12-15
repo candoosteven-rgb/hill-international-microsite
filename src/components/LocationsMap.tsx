@@ -60,11 +60,11 @@ function homesFor(devId: string): string | null {
 // unbroken outline with the badge to avoid a seam, the connector is
 // deliberately a separate, thinner element, so there's nothing to fuse.
 const PIN_STROKE = 2; // matches the previous border-2
-// Badge content-box size, inactive/active - bumped up from 60/80 so a
-// development's logo (capped at 72% of this box) reads clearly at a
-// glance instead of shrinking to a barely-legible mark.
-const PIN_SIZE_DEFAULT = 76;
-const PIN_SIZE_ACTIVE = 100;
+// Badge content-box size, inactive/active - bumped up from 60/80, then
+// again from 76/100, so a development's logo (capped at 72% of this box)
+// reads clearly at a glance instead of shrinking to a barely-legible mark.
+const PIN_SIZE_DEFAULT = 92;
+const PIN_SIZE_ACTIVE = 120;
 // `box-shadow` follows an element's rectangular layout box, which for the
 // svg is the full viewBox rectangle, not just the circle/connector/dot
 // drawn inside it - that left a visible square shadow poking out past the
@@ -232,12 +232,12 @@ function buildPinMarkerElement(opts: {
   // provide the outline, connector and dot, which already show through
   // anywhere the logo (object-contain) doesn't cover.
   const content = document.createElement("span");
-  // Tailwind's class scanner needs the literal "h-[76px] w-[76px]" string
+  // Tailwind's class scanner needs the literal "h-[92px] w-[92px]" string
   // in source - it can't resolve a class built from an interpolated
   // PIN_SIZE_DEFAULT, so this has to be written out and kept in sync with
   // that constant by hand rather than templated from it.
   content.className =
-    "absolute flex items-center justify-center overflow-hidden rounded-full transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] h-[76px] w-[76px]";
+    "absolute flex items-center justify-center overflow-hidden rounded-full transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] h-[92px] w-[92px]";
   content.style.left = `${PIN_STROKE / 2}px`;
   content.style.top = `${PIN_STROKE / 2}px`;
   el.appendChild(content);
@@ -251,7 +251,7 @@ function buildPinMarkerElement(opts: {
     content.appendChild(img);
   } else {
     const initialEl = document.createElement("span");
-    initialEl.className = "text-[32px] font-bold text-white/85";
+    initialEl.className = "text-[38px] font-bold text-white/85";
     initialEl.textContent = opts.initial;
     content.appendChild(initialEl);
   }
@@ -912,12 +912,12 @@ export default function LocationsMap() {
       const color = isActive ? PIN_ACTIVE_COLOR : d ? statusMetaFor(d, t).dot : "#2E86D8";
       svgEl.style.filter = isActive ? PIN_SHADOW_ACTIVE : PIN_SHADOW_IDLE;
       applyPinShape(svgEl, circleEl, lineEl, dotEl, size, color);
-      // Literal "h-[100px] w-[100px]"/"h-[76px] w-[76px]" strings (kept in
+      // Literal "h-[120px] w-[120px]"/"h-[92px] w-[92px]" strings (kept in
       // sync with PIN_SIZE_ACTIVE/PIN_SIZE_DEFAULT by hand) so Tailwind's
       // static class scanner can see them - it can't resolve a class name
       // built from an interpolated variable.
       contentEl.className = `absolute flex items-center justify-center overflow-hidden rounded-full transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
-        isActive ? "h-[100px] w-[100px]" : "h-[76px] w-[76px]"
+        isActive ? "h-[120px] w-[120px]" : "h-[92px] w-[92px]"
       }`;
       marker.setOffset([0, -pinTipOffset(size)]);
       marker.getElement().style.zIndex = isActive ? "50" : "0";
