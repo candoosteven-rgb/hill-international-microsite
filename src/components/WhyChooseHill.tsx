@@ -9,8 +9,9 @@ import { resolveImage } from "@/lib/image";
 // development data, so it doesn't go through the tc()/t() dictionaries.
 // Content mirrors the homepage's own About section (and the live
 // hill-intl.com "Foundations you can lean on" block it's drawn from) -
-// same real stats, quote and photo - just re-titled "Why choose Hill?"
-// and set on a light background instead of that section's black one.
+// same real stats and founder quote - just re-titled "Why choose Hill?",
+// set on a light background instead of that section's black one, and
+// with a fuller founding synopsis (facts from hill.co.uk/corporate/about-hill).
 // A second row of pipeline/scale stats follows the four real ones.
 const STATS: { end: number; decimals?: number; prefix?: string; suffix?: string; label: string }[] = [
   { end: 2, suffix: "nd", label: "Largest privately owned house builder in the UK" },
@@ -88,17 +89,37 @@ export default function WhyChooseHill() {
             Why choose Hill?
           </h2>
           <p className="mx-auto mt-4 max-w-[600px] text-[16px] leading-relaxed text-[#5C6B71]">
-            When you buy with Hill, you&apos;re backed by one of the UK&apos;s most established housebuilders. A
-            dedicated team guides you from your first enquiry through to collecting your keys.
+            Andy Hill OBE founded The Hill Group in 1999, bringing 20 years of industry experience to a business
+            built on one simple idea: put people and quality first. More than 26 years on, Hill has grown into the
+            UK&apos;s second largest privately owned housebuilder, building award-winning new homes and sustainable
+            communities across London, the Home Counties and the South of England.
+          </p>
+          <p className="mx-auto mt-4 max-w-[600px] text-[16px] leading-relaxed text-[#5C6B71]">
+            Still family-run today, with sons Greg and Tom now alongside him on the executive board, Hill remains
+            led by people who know what it takes to deliver at scale &ndash; and care about doing it right.
           </p>
         </Reveal>
 
-        <Reveal delay={1} className="mx-auto mt-10 max-w-[560px]">
-          <p className="text-[18px] font-semibold leading-snug tracking-tight text-[#16313D]">
-            &ldquo;It&apos;s my name above the door, and that&apos;s why quality is so important to me. It&apos;s as
-            simple as that.&rdquo;
-          </p>
-          <p className="mt-3 text-[13.5px] text-[#C98A6B]">Andy Hill OBE, founder and Group Chief Executive</p>
+        <Reveal
+          delay={1}
+          className="mx-auto mt-10 flex max-w-[620px] flex-col items-center gap-6 text-center sm:flex-row sm:text-left"
+        >
+          <div className="h-[104px] w-[104px] flex-none overflow-hidden rounded-full">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={resolveImage("uploads/andy-hill-obe-portrait.webp", "Andy Hill OBE")}
+              alt="Andy Hill OBE, founder and Group Chief Executive"
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div>
+            <p className="text-[18px] font-semibold leading-snug tracking-tight text-[#16313D]">
+              &ldquo;It&apos;s my name above the door, and that&apos;s why quality is so important to me. It&apos;s
+              as simple as that.&rdquo;
+            </p>
+            <p className="mt-3 text-[13.5px] text-[#C98A6B]">Andy Hill OBE, founder and Group Chief Executive</p>
+          </div>
         </Reveal>
 
         <Reveal delay={1} className="mx-auto mt-9">
