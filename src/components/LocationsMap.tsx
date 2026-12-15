@@ -50,18 +50,15 @@ function homesFor(devId: string): string | null {
   return factsFor(devId).find((f) => f.k === "f_types")?.v || null;
 }
 
-// The pin's shape - a rounded square with a downward-pointing tail below
-// it marking the exact coordinate - is one continuous SVG path (fill +
-// stroke), not a CSS border-hack. A tried-first CSS version (two stacked
-// border-triangles, meant to give the tail an outline matching the
-// badge's) didn't work: the two triangles' slants don't actually run
-// parallel (their width:height ratios differ), so the "outline" was
-// uneven/invisible in places, and overlapping the tail onto the badge's
-// *rounded* bottom corners (to hide the seam between two separate
-// elements) cut a visible straight edge across the curve instead. One
-// vector path sidesteps both - a single stroke traces the whole outline,
-// badge and tail together, with no seam and no mismatched angles.
-const PIN_RADIUS = 16; // matches the previous rounded-2xl
+// The pin's shape - a circular logo badge that floats above the actual
+// coordinate, with a short dashed connector down to a small dot marking the
+// exact lat/lng - picked over the previous rounded-square-with-tail design
+// since a badge whose outline never touches the ground reads calmer with
+// many pins on screen, while the dot still pinpoints the coordinate
+// precisely. Built from plain SVG primitives (circle/line/circle) rather
+// than one fused path - unlike the old tail, which had to share an
+// unbroken outline with the badge to avoid a seam, the connector is
+// deliberately a separate, thinner element, so there's nothing to fuse.
 const PIN_STROKE = 2; // matches the previous border-2
 // Badge content-box size, inactive/active - bumped up from 60/80 so a
 // development's logo (capped at 72% of this box) reads clearly at a
@@ -69,74 +66,85 @@ const PIN_STROKE = 2; // matches the previous border-2
 const PIN_SIZE_DEFAULT = 76;
 const PIN_SIZE_ACTIVE = 100;
 // `box-shadow` follows an element's rectangular layout box, which for the
-// svg is the full viewBox rectangle, not the badge+tail path drawn inside
-// it - that left a visible square shadow poking out past the shape's
-// rounded corners and tail notch. `filter: drop-shadow(...)` instead
-// follows the actual painted (non-transparent) pixels, so it hugs the
-// pin's real outline. Stacking several of them with no offset approximates
-// the halo glow a box-shadow spread can't give us here.
+// svg is the full viewBox rectangle, not just the circle/connector/dot
+// drawn inside it - that left a visible square shadow poking out past the
+// circle's edge. `filter: drop-shadow(...)` instead follows the actual
+// painted (non-transparent) pixels, so it hugs the badge, connector and dot
+// individually. Stacking several of them with no offset approximates the
+// halo glow a box-shadow spread can't give us here.
 const PIN_SHADOW_IDLE = "drop-shadow(0 2px 8px rgba(15,32,39,0.3))";
 const PIN_SHADOW_ACTIVE =
   "drop-shadow(0 6px 16px rgba(193,86,15,0.45)) drop-shadow(0 0 8px rgba(193,86,15,0.5)) drop-shadow(0 0 16px rgba(193,86,15,0.35))";
-function pinTailHeightFor(size: number): number {
-  return Math.round(size * 0.22);
+// Vertical gap between the badge circle's bottom edge and the dot's center,
+// and the dot's own radius - both scale with the badge size so the active
+// (bigger) pin's connector/dot grow proportionally instead of looking
+// undersized next to the larger circle.
+function pinGapFor(size: number): number {
+  return Math.round(size * 0.5);
 }
-function pinTailHalfWidthFor(size: number): number {
-  return Math.round(size * 0.16);
+function pinDotRadiusFor(size: number): number {
+  return Math.max(4, Math.round(size * 0.07));
 }
 function pinShapeSize(size: number): { width: number; height: number } {
-  return { width: size + PIN_STROKE, height: size + pinTailHeightFor(size) + PIN_STROKE };
+  const gap = pinGapFor(size);
+  const dotR = pinDotRadiusFor(size);
+  return { width: size + PIN_STROKE, height: size + gap + dotR + PIN_STROKE };
 }
-// Mapbox's marker `offset` has to shift the whole element up by half its
-// own total rendered height so the tail's point, not the element's own
-// center, lands on the pin's actual lat/lng. (The +/-PIN_STROKE/2 padding
-// on both the square's top and the tail's tip is equal, so it cancels out
-// of this distance algebraically - verified pixel-exact against the
-// marker's actual rendered transform, the same way the CSS version was.)
+// Mapbox's marker `offset` has to shift the whole element up so the dot's
+// center - not the badge circle's, and not the element's own bounding-box
+// center - lands on the pin's actual lat/lng. Derived algebraically from
+// the badge/connector/dot geometry in applyPinShape below (and verified
+// pixel-exact against the marker's actual rendered transform, the same way
+// the previous tail-tip version was): shifting the whole element up by
+// (size + gap - dotRadius) / 2 moves the dot's center from where
+// anchor="center" would otherwise place the element's own middle onto the
+// coordinate instead.
 function pinTipOffset(size: number): number {
-  return (size + pinTailHeightFor(size)) / 2;
+  const gap = pinGapFor(size);
+  const dotR = pinDotRadiusFor(size);
+  return (size + gap - dotR) / 2;
 }
 
-// The `d` path: a rounded square (standard four-arc rounded-rect path)
-// whose bottom edge detours - instead of running straight across - out to
-// the tail's point and back, so the whole outline is one unbroken line.
-function pinPathD(size: number): string {
-  const r = PIN_RADIUS;
-  const pad = PIN_STROKE / 2;
-  const left = pad;
-  const top = pad;
-  const right = pad + size;
-  const bottom = pad + size;
-  const halfW = pinTailHalfWidthFor(size);
-  const tipX = pad + size / 2;
-  const tipY = bottom + pinTailHeightFor(size);
-  return [
-    `M ${left + r} ${top}`,
-    `L ${right - r} ${top}`,
-    `A ${r} ${r} 0 0 1 ${right} ${top + r}`,
-    `L ${right} ${bottom - r}`,
-    `A ${r} ${r} 0 0 1 ${right - r} ${bottom}`,
-    `L ${tipX + halfW} ${bottom}`,
-    `L ${tipX} ${tipY}`,
-    `L ${tipX - halfW} ${bottom}`,
-    `L ${left + r} ${bottom}`,
-    `A ${r} ${r} 0 0 1 ${left} ${bottom - r}`,
-    `L ${left} ${top + r}`,
-    `A ${r} ${r} 0 0 1 ${left + r} ${top}`,
-    "Z",
-  ].join(" ");
-}
-
-// Resizes the pin's svg+path to a new badge size (PIN_SIZE_DEFAULT inactive,
-// PIN_SIZE_ACTIVE active) and/or recolors its stroke - split out since both
-// the initial build and the active-state effect need to do this.
-function applyPinShape(svgEl: SVGSVGElement, pathEl: SVGPathElement, size: number, color: string) {
+// Resizes the pin's svg/circle/connector/dot to a new badge size
+// (PIN_SIZE_DEFAULT inactive, PIN_SIZE_ACTIVE active) and/or recolors its
+// stroke - split out since both the initial build and the active-state
+// effect need to do this.
+function applyPinShape(
+  svgEl: SVGSVGElement,
+  circleEl: SVGCircleElement,
+  lineEl: SVGLineElement,
+  dotEl: SVGCircleElement,
+  size: number,
+  color: string
+) {
+  const gap = pinGapFor(size);
+  const dotR = pinDotRadiusFor(size);
   const { width, height } = pinShapeSize(size);
   svgEl.setAttribute("width", String(width));
   svgEl.setAttribute("height", String(height));
   svgEl.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  pathEl.setAttribute("d", pinPathD(size));
-  pathEl.style.stroke = color;
+
+  const pad = PIN_STROKE / 2;
+  const cx = pad + size / 2;
+  const cy = pad + size / 2;
+  const bottom = pad + size;
+  const dotCy = bottom + gap;
+
+  circleEl.setAttribute("cx", String(cx));
+  circleEl.setAttribute("cy", String(cy));
+  circleEl.setAttribute("r", String(size / 2));
+  circleEl.style.stroke = color;
+
+  lineEl.setAttribute("x1", String(cx));
+  lineEl.setAttribute("y1", String(bottom));
+  lineEl.setAttribute("x2", String(cx));
+  lineEl.setAttribute("y2", String(dotCy - dotR));
+  lineEl.style.stroke = color;
+
+  dotEl.setAttribute("cx", String(cx));
+  dotEl.setAttribute("cy", String(dotCy));
+  dotEl.setAttribute("r", String(dotR));
+  dotEl.style.stroke = color;
 }
 
 // Builds one map pin as a plain DOM element for Mapbox's native Marker API,
@@ -160,7 +168,9 @@ function buildPinMarkerElement(opts: {
 }): {
   el: HTMLButtonElement;
   svgEl: SVGSVGElement;
-  pathEl: SVGPathElement;
+  circleEl: SVGCircleElement;
+  lineEl: SVGLineElement;
+  dotEl: SVGCircleElement;
   contentEl: HTMLSpanElement;
   popupAnchorEl: HTMLDivElement;
 } {
@@ -187,24 +197,42 @@ function buildPinMarkerElement(opts: {
   svg.style.transition = "filter 300ms cubic-bezier(0.2,0.7,0.2,1)";
   el.appendChild(svg);
 
-  const path = document.createElementNS(svgNS, "path");
-  path.style.fill = "#16313D";
-  path.style.strokeWidth = String(PIN_STROKE);
-  path.style.transition = "stroke 300ms cubic-bezier(0.2,0.7,0.2,1)";
-  applyPinShape(svg, path, PIN_SIZE_DEFAULT, "#2E86D8");
-  svg.appendChild(path);
+  const circle = document.createElementNS(svgNS, "circle");
+  circle.style.fill = "#16313D";
+  circle.style.strokeWidth = String(PIN_STROKE);
+  circle.style.transition = "stroke 300ms cubic-bezier(0.2,0.7,0.2,1)";
+  svg.appendChild(circle);
 
-  // The logo/initial sits in its own absolutely-positioned, clipped layer
-  // over just the square part of the shape (not the tail) - the svg below
-  // only needs to provide the outline and navy fill, which already shows
-  // through anywhere the logo (object-contain) doesn't cover.
+  // The connector is deliberately disconnected from the badge (a short
+  // dashed line, not a solid stem) - the point is a calm, "floating" badge
+  // with just a precise marker for the coordinate below it, not another
+  // solid shape fused to the circle.
+  const line = document.createElementNS(svgNS, "line");
+  line.style.strokeWidth = "2";
+  line.style.strokeLinecap = "round";
+  line.setAttribute("stroke-dasharray", "1 6");
+  line.style.transition = "stroke 300ms cubic-bezier(0.2,0.7,0.2,1)";
+  svg.appendChild(line);
+
+  const dot = document.createElementNS(svgNS, "circle");
+  dot.style.fill = "#16313D";
+  dot.style.strokeWidth = String(PIN_STROKE);
+  dot.style.transition = "stroke 300ms cubic-bezier(0.2,0.7,0.2,1)";
+  svg.appendChild(dot);
+
+  applyPinShape(svg, circle, line, dot, PIN_SIZE_DEFAULT, "#2E86D8");
+
+  // The logo/initial sits in its own absolutely-positioned, circle-clipped
+  // layer directly over the badge circle - the svg below only needs to
+  // provide the outline, connector and dot, which already show through
+  // anywhere the logo (object-contain) doesn't cover.
   const content = document.createElement("span");
   // Tailwind's class scanner needs the literal "h-[76px] w-[76px]" string
   // in source - it can't resolve a class built from an interpolated
   // PIN_SIZE_DEFAULT, so this has to be written out and kept in sync with
   // that constant by hand rather than templated from it.
   content.className =
-    "absolute flex items-center justify-center overflow-hidden rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] h-[76px] w-[76px]";
+    "absolute flex items-center justify-center overflow-hidden rounded-full transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] h-[76px] w-[76px]";
   content.style.left = `${PIN_STROKE / 2}px`;
   content.style.top = `${PIN_STROKE / 2}px`;
   el.appendChild(content);
@@ -229,9 +257,9 @@ function buildPinMarkerElement(opts: {
   // vertical translate is set imperatively (not via a Tailwind class) so
   // LocationsMap's hover-position effect can flip it below the pin near
   // the top edge of the viewport without fighting a class-driven transform.
-  // Anchored to this element's own top (the square's top edge) rather than
-  // some fraction of a fixed outer box, so it stays correct regardless of
-  // the shape's current size.
+  // Anchored to this element's own top (the badge circle's top edge)
+  // rather than some fraction of a fixed outer box, so it stays correct
+  // regardless of the shape's current size.
   const popupAnchor = document.createElement("div");
   popupAnchor.className = "absolute left-1/2 top-0";
   popupAnchor.style.transform = "translate(-50%, -100%)";
@@ -244,7 +272,7 @@ function buildPinMarkerElement(opts: {
   el.addEventListener("mouseenter", opts.onMouseEnter);
   el.addEventListener("mouseleave", opts.onMouseLeave);
 
-  return { el, svgEl: svg, pathEl: path, contentEl: content, popupAnchorEl: popupAnchor };
+  return { el, svgEl: svg, circleEl: circle, lineEl: line, dotEl: dot, contentEl: content, popupAnchorEl: popupAnchor };
 }
 
 // Hover (mouse) shows this instantly; a tap/click on touch shows it too and
@@ -618,7 +646,9 @@ export default function LocationsMap() {
       {
         marker: mapboxgl.Marker;
         svgEl: SVGSVGElement;
-        pathEl: SVGPathElement;
+        circleEl: SVGCircleElement;
+        lineEl: SVGLineElement;
+        dotEl: SVGCircleElement;
         contentEl: HTMLSpanElement;
         popupAnchorEl: HTMLDivElement;
       }
@@ -778,7 +808,7 @@ export default function LocationsMap() {
       const d = devById(pin.id);
       if (!d) return;
       const status = statusMetaFor(d, t);
-      const { el, svgEl, pathEl, contentEl, popupAnchorEl } = buildPinMarkerElement({
+      const { el, svgEl, circleEl, lineEl, dotEl, contentEl, popupAnchorEl } = buildPinMarkerElement({
         ariaLabel: d.name,
         logo: resolveLogo(d.logo, d.name),
         initial: d.name.charAt(0),
@@ -787,11 +817,11 @@ export default function LocationsMap() {
         onMouseEnter: () => setHovered(pin.id),
         onMouseLeave: () => setHovered((cur) => (cur === pin.id ? null : cur)),
       });
-      applyPinShape(svgEl, pathEl, PIN_SIZE_DEFAULT, status.dot);
+      applyPinShape(svgEl, circleEl, lineEl, dotEl, PIN_SIZE_DEFAULT, status.dot);
       const marker = new mapboxgl.Marker({ element: el, anchor: "center", offset: [0, -pinTipOffset(PIN_SIZE_DEFAULT)] })
         .setLngLat([pin.lng, pin.lat])
         .addTo(map);
-      markersRef.current[pin.id] = { marker, svgEl, pathEl, contentEl, popupAnchorEl };
+      markersRef.current[pin.id] = { marker, svgEl, circleEl, lineEl, dotEl, contentEl, popupAnchorEl };
     });
     setMarkersReady(true);
 
@@ -837,18 +867,18 @@ export default function LocationsMap() {
   // already built above - their own color/size/stacking, never the
   // Mapbox-owned outer marker element's position/transform.
   useEffect(() => {
-    Object.entries(markersRef.current).forEach(([id, { marker, svgEl, pathEl, contentEl }]) => {
+    Object.entries(markersRef.current).forEach(([id, { marker, svgEl, circleEl, lineEl, dotEl, contentEl }]) => {
       const isActive = active === id;
       const size = isActive ? PIN_SIZE_ACTIVE : PIN_SIZE_DEFAULT;
       const d = devById(id);
       const color = isActive ? "#C1560F" : d ? statusMetaFor(d, t).dot : "#2E86D8";
       svgEl.style.filter = isActive ? PIN_SHADOW_ACTIVE : PIN_SHADOW_IDLE;
-      applyPinShape(svgEl, pathEl, size, color);
+      applyPinShape(svgEl, circleEl, lineEl, dotEl, size, color);
       // Literal "h-[100px] w-[100px]"/"h-[76px] w-[76px]" strings (kept in
       // sync with PIN_SIZE_ACTIVE/PIN_SIZE_DEFAULT by hand) so Tailwind's
       // static class scanner can see them - it can't resolve a class name
       // built from an interpolated variable.
-      contentEl.className = `absolute flex items-center justify-center overflow-hidden rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
+      contentEl.className = `absolute flex items-center justify-center overflow-hidden rounded-full transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
         isActive ? "h-[100px] w-[100px]" : "h-[76px] w-[76px]"
       }`;
       marker.setOffset([0, -pinTipOffset(size)]);
