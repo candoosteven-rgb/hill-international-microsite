@@ -98,6 +98,11 @@ export default function WhyChooseHill() {
             Still family-run today, with sons Greg and Tom now alongside him on the executive board, Hill remains
             led by people who know what it takes to deliver at scale &ndash; and care about doing it right.
           </p>
+          <p className="mx-auto mt-4 max-w-[600px] text-[16px] leading-relaxed text-[#5C6B71]">
+            Today, Hill&apos;s development pipeline exceeds 32,000 homes, backed by a contracting pipeline above
+            &pound;4.8bn. The business remains focused on zero-carbon-ready homes, creating local social value, and
+            modular homelessness initiatives such as Foundation 200 and SoloHaus.
+          </p>
         </Reveal>
 
         <Reveal
