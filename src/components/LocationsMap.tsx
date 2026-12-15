@@ -601,7 +601,7 @@ function DevStripCard({
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, transparent 0%, rgba(15,32,39,0.05) 42%, rgba(15,32,39,0.38) 68%, rgba(15,32,39,0.62) 85%, rgba(15,32,39,0.7) 100%)",
+            "linear-gradient(180deg, transparent 0%, rgba(15,32,39,0.12) 38%, rgba(15,32,39,0.58) 60%, rgba(15,32,39,0.8) 80%, rgba(15,32,39,0.88) 100%)",
         }}
       />
 
