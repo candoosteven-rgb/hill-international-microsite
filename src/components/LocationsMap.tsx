@@ -73,8 +73,13 @@ const PIN_SIZE_ACTIVE = 100;
 // individually. Stacking several of them with no offset approximates the
 // halo glow a box-shadow spread can't give us here.
 const PIN_SHADOW_IDLE = "drop-shadow(0 2px 8px rgba(15,32,39,0.3))";
+// Emerald rather than the site's usual orange CTA accent - picked for the
+// map's own active/selected state and its hover card's CTA specifically
+// (not a sitewide change), so it doesn't compete with the orange "Price
+// from"/CTA accents used elsewhere on the page's non-map chrome.
+const PIN_ACTIVE_COLOR = "#00A88B";
 const PIN_SHADOW_ACTIVE =
-  "drop-shadow(0 6px 16px rgba(193,86,15,0.45)) drop-shadow(0 0 8px rgba(193,86,15,0.5)) drop-shadow(0 0 16px rgba(193,86,15,0.35))";
+  "drop-shadow(0 6px 16px rgba(0,168,139,0.45)) drop-shadow(0 0 8px rgba(0,168,139,0.5)) drop-shadow(0 0 16px rgba(0,168,139,0.35))";
 // Vertical gap between the badge circle's bottom edge and the dot's center,
 // and the dot's own radius - both scale with the badge size so the active
 // (bigger) pin's connector/dot grow proportionally instead of looking
@@ -364,7 +369,8 @@ function PreviewCard({
         <button
           type="button"
           onClick={() => onOpen(pin.id)}
-          className="flex w-full items-center justify-center gap-2 bg-[#C1560F] py-3 text-[13.5px] font-bold text-white"
+          className="flex w-full items-center justify-center gap-2 py-3 text-[13.5px] font-bold text-white"
+          style={{ background: PIN_ACTIVE_COLOR }}
         >
           Open development
           <Icon name="arrowRight" className="h-3.5 w-3.5" />
@@ -372,7 +378,8 @@ function PreviewCard({
       ) : (
         <Link
           href={pin.href}
-          className="flex w-full items-center justify-center gap-2 bg-[#C1560F] py-3 text-[13.5px] font-bold text-white"
+          className="flex w-full items-center justify-center gap-2 py-3 text-[13.5px] font-bold text-white"
+          style={{ background: PIN_ACTIVE_COLOR }}
         >
           Open development
           <Icon name="arrowRight" className="h-3.5 w-3.5" />
@@ -884,7 +891,7 @@ export default function LocationsMap() {
       const isActive = active === id;
       const size = isActive ? PIN_SIZE_ACTIVE : PIN_SIZE_DEFAULT;
       const d = devById(id);
-      const color = isActive ? "#C1560F" : d ? statusMetaFor(d, t).dot : "#2E86D8";
+      const color = isActive ? PIN_ACTIVE_COLOR : d ? statusMetaFor(d, t).dot : "#2E86D8";
       svgEl.style.filter = isActive ? PIN_SHADOW_ACTIVE : PIN_SHADOW_IDLE;
       applyPinShape(svgEl, circleEl, lineEl, dotEl, size, color);
       // Literal "h-[100px] w-[100px]"/"h-[76px] w-[76px]" strings (kept in
