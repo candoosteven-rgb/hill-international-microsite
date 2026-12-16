@@ -24,7 +24,7 @@ export const LOCATIONS: LocationPin[] = [
   { id: "lampton-parkside", lat: 51.4741, lng: -0.36594, href: "https://lamptonparkside.millerhare.com/", external: true },
   { id: "kew-bridge-rise", lat: 51.49071, lng: -0.286, href: "https://kewbridgerise.millerhare.com/", external: true },
   { id: "north-gate-park", lat: 51.58148, lng: -0.09234, href: "https://tekuchiapps.com/northgatepark/home", external: true },
-  { id: "dagenham-green", lat: 51.5289, lng: 0.1547, href: "https://tekuchiapps.com/dagenhamgreen/login", external: true },
+  { id: "dagenham-green", lat: 51.52911, lng: 0.1538, href: "https://tekuchiapps.com/dagenhamgreen/login", external: true },
   { id: "wembley", lat: 51.56354, lng: -0.27983, href: "/developments/wembley", external: false },
   { id: "dollis-hill", lat: 51.56407, lng: -0.23405, href: "/developments/dollis-hill", external: false },
   { id: "ham-richmond", lat: 51.43596, lng: -0.30708, href: "/developments/ham-richmond", external: false },

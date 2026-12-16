@@ -780,7 +780,7 @@ export default function LocationsMap() {
     setSelected((cur) => (cur === id ? cur : id));
     const pin = LIVE_LOCATIONS.find((p) => p.id === id);
     const map = mapRef.current;
-    if (pin && map) map.flyTo({ center: [pin.lng, pin.lat], zoom: Math.max(map.getZoom(), 13), duration: 700 });
+    if (pin && map) map.flyTo({ center: [pin.lng, pin.lat], zoom: Math.max(map.getZoom(), 12), duration: 700 });
   };
 
   // Jumping to a region deselects any single pin (its camera move would
@@ -798,14 +798,14 @@ export default function LocationsMap() {
       region === "all" ? LIVE_LOCATIONS : LIVE_LOCATIONS.filter((p) => devById(p.id)?.region === region);
     if (!pins.length) return;
     if (pins.length === 1) {
-      map.flyTo({ center: [pins[0].lng, pins[0].lat], zoom: 13, duration: 700 });
+      map.flyTo({ center: [pins[0].lng, pins[0].lat], zoom: 12, duration: 700 });
       return;
     }
     const bounds = new mapboxgl.LngLatBounds();
     pins.forEach((p) => bounds.extend([p.lng, p.lat]));
     const { width, height } = container.getBoundingClientRect();
     const padding = Math.max(8, Math.min(64, width / 4, height / 4));
-    map.fitBounds(bounds, { padding, maxZoom: 13, duration: 700 });
+    map.fitBounds(bounds, { padding, maxZoom: 12, duration: 700 });
   };
 
   useEffect(() => {
