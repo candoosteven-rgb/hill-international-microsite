@@ -43,7 +43,7 @@ export default function Footer({
         >
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/uploads/hill-logo-transparent.png" alt="Hill International" loading="lazy" className="h-7 w-auto" />
+            <img src="/uploads/hill-logo-transparent.png" alt="Hill International" loading="lazy" className="h-10 w-auto md:h-12" />
           </div>
           {!minimal && (
             <div>
