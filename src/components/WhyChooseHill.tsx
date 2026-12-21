@@ -14,10 +14,10 @@ import { resolveImage } from "@/lib/image";
 // with a fuller founding synopsis (facts from hill.co.uk/corporate/about-hill).
 // A second row of pipeline/scale stats follows the four real ones.
 const STATS: { end: number; decimals?: number; prefix?: string; suffix?: string; label: string }[] = [
-  { end: 2, suffix: "nd", label: "Largest privately owned house builder in the UK" },
+  { end: 2, suffix: "nd", label: "Largest privately owned housebuilder in the UK" },
   { end: 3, suffix: "×", label: "WhatHouse? Housebuilder of the Year" },
   { end: 500, suffix: "+", label: "Industry awards for quality and service" },
-  { end: 1, prefix: "#", label: "Rated the UK's #1 house builder on Trustpilot" },
+  { end: 1, prefix: "#", label: "Rated the UK's #1 housebuilder on Trustpilot" },
   { end: 32000, label: "Homes in our development pipeline" },
   { end: 1.16, decimals: 2, prefix: "£", suffix: "bn", label: "Revenue 2025–2026" },
   { end: 500, suffix: "+", label: "Awards won" },
