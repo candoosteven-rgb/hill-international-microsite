@@ -203,23 +203,23 @@
     },
     "plots": [
       {
-        "plot": "Forest View, Apartment F1.11",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 688,
-        "price": 425000,
-        "avail": true
-      },
-      {
-        "plot": "Forest View, Apartment F1.19",
+        "plot": "Forest View, Apartment F1.10",
         "building": "-",
         "floor": "-",
         "beds": 1,
         "baths": 1,
-        "size": 545,
-        "price": 355000,
+        "size": 540,
+        "price": 370000,
+        "avail": true
+      },
+      {
+        "plot": "Forest View, Apartment F1.24",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 704,
+        "price": 467500,
         "avail": true
       },
       {
@@ -233,13 +233,13 @@
         "avail": true
       },
       {
-        "plot": "Forest View, Apartment F1.58",
+        "plot": "Forest View, Apartment F1.85",
         "building": "-",
         "floor": "-",
-        "beds": 1,
+        "beds": 2,
         "baths": 1,
-        "size": 540,
-        "price": 380000,
+        "size": 688,
+        "price": 470000,
         "avail": true
       },
       {
@@ -253,7 +253,7 @@
         "avail": true
       },
       {
-        "plot": "Forest View, Duplex F2.3",
+        "plot": "Forest View, Duplex F2.4",
         "building": "-",
         "floor": "-",
         "beds": 2,
@@ -1691,6 +1691,36 @@
     ],
     "plots": [
       {
+        "plot": "Maxima, Apartment 166",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 662,
+        "price": 319995,
+        "avail": true
+      },
+      {
+        "plot": "Maxima, Apartment 167",
+        "building": "-",
+        "floor": "-",
+        "beds": 1,
+        "baths": 1,
+        "size": 542,
+        "price": 250000,
+        "avail": true
+      },
+      {
+        "plot": "Maxima, Apartment 197",
+        "building": "-",
+        "floor": "-",
+        "beds": 3,
+        "baths": 1,
+        "size": 942,
+        "price": 425000,
+        "avail": true
+      },
+      {
         "plot": "Maxima, Apartment 228",
         "building": "-",
         "floor": "-",
@@ -1708,66 +1738,6 @@
         "baths": 1,
         "size": 420,
         "price": 240000,
-        "avail": true
-      },
-      {
-        "plot": "Maxima, Apartment 167",
-        "building": "-",
-        "floor": "-",
-        "beds": 1,
-        "baths": 1,
-        "size": 542,
-        "price": 250000,
-        "avail": true
-      },
-      {
-        "plot": "Maxima, Apartment 178",
-        "building": "-",
-        "floor": "-",
-        "beds": 1,
-        "baths": 1,
-        "size": 584,
-        "price": 265000,
-        "avail": true
-      },
-      {
-        "plot": "Maxima, Apartment 166",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 662,
-        "price": 319995,
-        "avail": true
-      },
-      {
-        "plot": "Maxima, Apartment 176",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 796,
-        "price": 350000,
-        "avail": true
-      },
-      {
-        "plot": "Maxima, Apartment 203",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 796,
-        "price": 365000,
-        "avail": true
-      },
-      {
-        "plot": "Maxima, Apartment 197",
-        "building": "-",
-        "floor": "-",
-        "beds": 3,
-        "baths": 1,
-        "size": 942,
-        "price": 425000,
         "avail": true
       }
     ],
@@ -2897,6 +2867,36 @@
     "amenities": {},
     "plots": [
       {
+        "plot": "Florence Court, Apartment 10",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 758,
+        "price": 464950,
+        "avail": true
+      },
+      {
+        "plot": "Florence Court, Apartment 14",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 820,
+        "price": 442950,
+        "avail": true
+      },
+      {
+        "plot": "Florence Court, Apartment 17",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 755,
+        "price": 452950,
+        "avail": true
+      },
+      {
         "plot": "Florence Court, Apartment 4",
         "building": "-",
         "floor": "-",
@@ -2917,26 +2917,6 @@
         "avail": true
       },
       {
-        "plot": "Florence Court, Apartment 14",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 820,
-        "price": 442950,
-        "avail": true
-      },
-      {
-        "plot": "Florence Court, Apartment 15",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 820,
-        "price": 449950,
-        "avail": true
-      },
-      {
         "plot": "Ida Court, Apartment 46",
         "building": "-",
         "floor": "-",
@@ -2954,16 +2934,6 @@
         "baths": 1,
         "size": 760,
         "price": 459950,
-        "avail": true
-      },
-      {
-        "plot": "Florence Court, Apartment 10",
-        "building": "-",
-        "floor": "-",
-        "beds": 2,
-        "baths": 1,
-        "size": 758,
-        "price": 464950,
         "avail": true
       },
       {
@@ -3345,7 +3315,7 @@
         "avail": true
       },
       {
-        "plot": "The Morgan A, Number 4",
+        "plot": "The Morgan A, Number 3",
         "building": "Athena",
         "floor": "-",
         "beds": 3,
@@ -4137,23 +4107,13 @@
         "avail": true
       },
       {
-        "plot": "The Sherrington, Apartment 271",
+        "plot": "The Cornforth, Number 81",
         "building": "-",
         "floor": "-",
-        "beds": 3,
+        "beds": 4,
         "baths": 1,
-        "size": 1103,
-        "price": 649950,
-        "avail": true
-      },
-      {
-        "plot": "The Meade, Number 3",
-        "building": "-",
-        "floor": "-",
-        "beds": 3,
-        "baths": 1,
-        "size": 1335,
-        "price": 830000,
+        "size": 2443,
+        "price": 1345000,
         "avail": true
       },
       {
@@ -4163,17 +4123,7 @@
         "beds": 4,
         "baths": 1,
         "size": 1485,
-        "price": 935000,
-        "avail": true
-      },
-      {
-        "plot": "The Cornforth, Number 81",
-        "building": "-",
-        "floor": "-",
-        "beds": 4,
-        "baths": 1,
-        "size": 2443,
-        "price": 1345000,
+        "price": 910000,
         "avail": true
       },
       {
@@ -4194,6 +4144,26 @@
         "baths": 1,
         "size": 2669,
         "price": 1635000,
+        "avail": true
+      },
+      {
+        "plot": "The Meade, Number 3",
+        "building": "-",
+        "floor": "-",
+        "beds": 3,
+        "baths": 1,
+        "size": 1335,
+        "price": 830000,
+        "avail": true
+      },
+      {
+        "plot": "The Sherrington, Apartment 271",
+        "building": "-",
+        "floor": "-",
+        "beds": 3,
+        "baths": 1,
+        "size": 1103,
+        "price": 649950,
         "avail": true
       }
     ],
