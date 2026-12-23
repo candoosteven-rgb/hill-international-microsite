@@ -814,6 +814,16 @@
         "avail": true
       },
       {
+        "plot": "Marram House, Apartment 80",
+        "building": "-",
+        "floor": "-",
+        "beds": 2,
+        "baths": 1,
+        "size": 797,
+        "price": 550000,
+        "avail": true
+      },
+      {
         "plot": "Marram House, Apartment 88",
         "building": "-",
         "floor": "-",
